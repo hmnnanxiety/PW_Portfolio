@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { canIndex, siteUrl } from "@/lib/site";
+
 export default function robots(): MetadataRoute.Robots {
-  return canIndex && siteUrl
-    ? {
-        rules: { userAgent: "*", allow: "/" },
-        sitemap: `${siteUrl}/sitemap.xml`,
-      }
-    : { rules: { userAgent: "*", disallow: "/" } };
+  if (!canIndex || !siteUrl)
+    return { rules: { userAgent: "*", disallow: "/" } };
+  return {
+    rules: { userAgent: "*", allow: "/", disallow: "/dev" },
+    sitemap: `${siteUrl}/sitemap.xml`,
+  };
 }

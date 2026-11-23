@@ -1,12 +1,12 @@
-import Link from "next/link";
-import { ProjectCard } from "@/components/project-card";
-import { WorkFilters } from "@/components/work-filters";
-import { getProjects } from "@/lib/projects";
-import { filterProjects, parseWorkFilter } from "@/lib/project-repository";
+import { ProjectCatalog } from "@/components/project-catalog";
+import { getPublishedProjects } from "@/lib/projects";
+import { parseWorkFilter } from "@/lib/project-repository";
 import { pageMetadata } from "@/lib/metadata";
-import { canIndex, isPreview } from "@/lib/site";
+import { canIndex } from "@/lib/site";
 
+export const dynamic = "force-dynamic";
 type Props = { searchParams: Promise<{ category?: string | string[] }> };
+
 export async function generateMetadata({ searchParams }: Props) {
   const { category } = await searchParams;
   return {
@@ -14,63 +14,24 @@ export async function generateMetadata({ searchParams }: Props) {
     ...(category ? { robots: { index: false, follow: canIndex } } : {}),
   };
 }
+
 export default async function WorkPage({ searchParams }: Props) {
   const { category } = await searchParams;
   const { filter, invalid } = parseWorkFilter(category);
-  const projects = filterProjects(getProjects(), filter.id);
+  const projects = getPublishedProjects().sort(
+    (a, b) => (a.featuredOrder ?? Infinity) - (b.featuredOrder ?? Infinity),
+  );
   return (
-    <div className="page-container">
-      <header className="page-intro">
-        <p className="eyebrow">The archive</p>
-        <h1>Work.</h1>
-        <p className="lead">Visual and technical projects, in one place.</p>
-        {isPreview && (
-          <p className="draft-note mt-4">
-            Draft candidates are visible for review. Categories are provisional;
-            the showcase fixture is not an actual project.
-          </p>
-        )}
+    <div className="archive-page">
+      <header className="archive-heading">
+        <h1>
+          Work<span>.</span>
+        </h1>
       </header>
-      <WorkFilters active={filter.id} />
       {invalid && (
-        <p className="draft-note mt-4">
-          That category is unavailable. Showing all work.
-        </p>
+        <p role="status">That category is unavailable. Showing all work.</p>
       )}
-      <section className="page-content" aria-label={`${filter.label} projects`}>
-        <p className="results-summary">
-          {filter.label} · {projects.length}{" "}
-          {isPreview ? "draft / layout" : "published"}{" "}
-          {projects.length === 1 ? "entry" : "entries"}
-        </p>
-        {projects.length ? (
-          <ul className="project-list">
-            {projects.map((project) => (
-              <li key={project.slug}>
-                <ProjectCard project={project} headingLevel={2} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div className="empty-state">
-            <h2>
-              {filter.id === "all"
-                ? "Project content — pending"
-                : "No projects in this view yet."}
-            </h2>
-            <p className="copy">
-              {filter.id === "all"
-                ? "Verified project details and media will be added here."
-                : "Try another discipline or return to the complete archive."}
-            </p>
-            {filter.id !== "all" && (
-              <Link href="/work" className="text-link mt-4">
-                View all work
-              </Link>
-            )}
-          </div>
-        )}
-      </section>
+      <ProjectCatalog projects={projects} initialFilter={filter.id} />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getPublishedProjects } from "@/lib/projects";
 import { canIndex, siteUrl } from "@/lib/site";
+export const dynamic = "force-dynamic";
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!canIndex || !siteUrl) return [];
   return [

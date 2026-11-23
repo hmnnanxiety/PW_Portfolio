@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { categoryIds } from "@/content/taxonomy";
+import { youtubeVideoId } from "@/lib/youtube";
 
 const text = z.string().trim().min(1);
 const publicPath = text.regex(
@@ -17,6 +18,14 @@ export const imageSchema = z.strictObject({
 });
 export const mediaSchema = z.discriminatedUnion("kind", [
   imageSchema,
+  z.strictObject({
+    kind: z.literal("youtube"),
+    url: webUrl.refine((url) => youtubeVideoId(url) !== null, {
+      message:
+        "Use a YouTube watch, youtu.be, shorts, or embed URL with a valid video ID.",
+    }),
+    caption: text.optional(),
+  }),
   z
     .strictObject({
       kind: z.literal("video"),
@@ -38,23 +47,33 @@ export const projectSchema = z
     slug: text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     title: text,
     type: z.enum(["showcase", "case-study"]),
-    publication: z.enum(["draft", "published"]),
-    fixture: z.boolean(),
-    summary: text.nullable(),
-    year: z.number().int().min(1900).max(2100).nullable(),
-    status: z.enum(["completed", "ongoing", "archived"]).nullable(),
+    publication: z.enum(["draft", "published"]).default("draft"),
+    fixture: z.boolean().default(false),
+    summary: text.nullable().default(null),
+    highlights: z
+      .strictObject({
+        brief: text,
+        contribution: text,
+        takeaway: text,
+      })
+      .optional(),
+    year: z.number().int().min(1900).max(2100).nullable().default(null),
+    status: z
+      .enum(["completed", "ongoing", "archived"])
+      .nullable()
+      .default(null),
     categories: z
       .array(z.enum(categoryIds))
       .refine(
         (items) => new Set(items).size === items.length,
         "Categories must be unique.",
       ),
-    tags: z.array(text),
-    role: z.array(text).min(1).nullable(),
-    tools: z.array(text).nullable(),
-    cover: imageSchema.nullable(),
-    gallery: z.array(mediaSchema),
-    featured: z.boolean(),
+    tags: z.array(text).default([]),
+    role: z.array(text).min(1).nullable().default(null),
+    tools: z.array(text).nullable().default(null),
+    cover: imageSchema.nullable().default(null),
+    gallery: z.array(mediaSchema).default([]),
+    featured: z.boolean().default(false),
     featuredOrder: z.number().int().nonnegative().optional(),
     links: z
       .strictObject({
@@ -63,8 +82,8 @@ export const projectSchema = z
         external: webUrl.optional(),
       })
       .optional(),
-    contentReviewed: z.boolean(),
-    todos: z.array(z.strictObject({ field: text, note: text })),
+    contentReviewed: z.boolean().default(false),
+    todos: z.array(z.strictObject({ field: text, note: text })).default([]),
     seo: z
       .strictObject({
         title: text.optional(),
@@ -93,7 +112,6 @@ export const projectSchema = z
       ?.length, "role", "Published projects require a verified contribution.");
     require(project.categories
       .length, "categories", "Published projects require a category.");
-    require(project.cover, "cover", "Published projects require a cover.");
     require(project.contentReviewed, "contentReviewed", "Review the narrative before publishing.");
     require(project.todos.length ===
       0, "todos", "Resolve content TODOs before publishing.");
@@ -114,5 +132,6 @@ export const projectCollectionSchema = z
     });
   });
 export type Project = z.infer<typeof projectSchema>;
+export type ProjectInput = z.input<typeof projectSchema>;
 export type ImageAsset = z.infer<typeof imageSchema>;
 export type MediaAsset = z.infer<typeof mediaSchema>;

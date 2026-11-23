@@ -16,7 +16,17 @@ export function ProjectCard({
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <article className="project-card">
-      <Link href={`/work/${project.slug}`}>
+      <Link
+        href={`/work/${project.slug}`}
+        data-comment={
+          project.categories.includes("motion")
+            ? "pixels, motion, and a few deadlines"
+            : project.categories.includes("software") ||
+                project.categories.includes("ai-ml")
+              ? "a little curiosity turned into a project"
+              : "there’s a story behind this one"
+        }
+      >
         <div className="project-media">
           {project.cover ? (
             <Image
@@ -40,6 +50,9 @@ export function ProjectCard({
               }
             />
           )}
+          <span className="project-media-cta" aria-hidden="true">
+            Explore project <span>↗</span>
+          </span>
         </div>
         <div className="project-card-copy">
           <div className="project-card-topline">
@@ -69,16 +82,26 @@ export function ProjectCard({
           </Heading>
 
           <p className="project-card-role">
-            {project.role?.join(" / ") ?? "Role & contribution — pending"}
+            {project.role
+              ? `My role: ${project.role[0]}${project.role.includes("Editing") ? " · Editing" : ""}`
+              : "Contribution details pending"}
           </p>
 
-          <p className="draft-note project-card-note">
+          <p className="project-card-note">
             {project.fixture
               ? "Layout fixture — not a portfolio project"
-              : project.publication === "draft"
-                ? "Draft candidate — content awaiting confirmation"
-                : project.summary}
+              : (project.highlights?.brief ??
+                project.summary ??
+                "Project details are being prepared.")}
           </p>
+          <div className="project-card-bottom">
+            <span>{project.tags.slice(0, 2).join(" / ")}</span>
+            {project.publication === "draft" && (
+              <span className="project-draft-label">
+                {project.fixture ? "Fixture" : "Draft"}
+              </span>
+            )}
+          </div>
         </div>
       </Link>
     </article>

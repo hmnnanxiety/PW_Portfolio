@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useReducedMotion } from "@/components/use-reduced-motion";
+import { CommentBubble } from "@/components/comment-bubble";
 
 const defaultComments = [
   "should this be bigger?",
@@ -21,40 +22,24 @@ type Phase = "moving" | "typing" | "waiting" | "leaving";
 
 export function FloatingComment({
   comments = defaultComments,
-  username = "dimeees"
+  username = "dimeees",
 }: {
   comments?: readonly string[];
   username?: string;
 }) {
   const reduced = useReducedMotion();
-
-  const safePositions = useMemo<Position[]>(
-    () => [
-      { x: 55, y: 16 },
-      { x: 73, y: 14 },
-      { x: 85, y: 19 },
-      { x: 63, y: 21 },
-      { x: 80, y: 15 },
-      { x: 68, y: 18 },
-    ],
-    [],
-  );
+  const root = useRef<HTMLDivElement>(null);
 
   const [commentIndex, setCommentIndex] = useState(0);
-  const [positionIndex, setPositionIndex] = useState(0);
+  const [position, setPosition] = useState<Position>({ x: 24, y: 180 });
   const [typedText, setTypedText] = useState("");
   const [phase, setPhase] = useState<Phase>("moving");
 
-  const currentComment =
-    comments[commentIndex % comments.length] ?? "";
-
-  const currentPosition =
-    safePositions[reduced ? 0 : positionIndex % safePositions.length];
+  const currentComment = comments[commentIndex % comments.length] ?? "";
 
   const showNameOnly = !reduced && phase === "moving";
   const showTypingBubble = !reduced && phase === "typing";
-  const showFinalBubble =
-    reduced || phase === "waiting" || phase === "leaving";
+  const showFinalBubble = reduced || phase === "waiting" || phase === "leaving";
 
   useEffect(() => {
     if (!comments.length || reduced) return;
@@ -81,9 +66,7 @@ export function FloatingComment({
       }
 
       const timer = window.setTimeout(() => {
-        setTypedText(
-          currentComment.slice(0, typedText.length + 1),
-        );
+        setTypedText(currentComment.slice(0, typedText.length + 1));
       }, 42);
 
       return () => window.clearTimeout(timer);
@@ -102,24 +85,29 @@ export function FloatingComment({
     // baru pindah posisi dan ganti chat.
     if (phase === "leaving") {
       const timer = window.setTimeout(() => {
-        setCommentIndex(
-          (value) => (value + 1) % comments.length,
+        // Choose a new remark without immediately repeating the previous one.
+        setCommentIndex((value) =>
+          comments.length > 1
+            ? (value + 1 + Math.floor(Math.random() * (comments.length - 1))) %
+              comments.length
+            : 0,
         );
-
-        setPositionIndex((value) => {
-          let next = value;
-
-          while (
-            safePositions.length > 1 &&
-            next === value
-          ) {
-            next = Math.floor(
-              Math.random() * safePositions.length,
-            );
-          }
-
-          return next;
-        });
+        // Pick a point in the visible content, then leave it anchored to the page.
+        // Scrolling does not update its position; only the next comment moves it.
+        const page = root.current?.parentElement;
+        if (page) {
+          const rect = page.getBoundingClientRect();
+          const maxX = Math.max(24, rect.width - 294);
+          const minY = Math.max(24, 140 - rect.top);
+          const maxY = Math.max(
+            minY,
+            Math.min(rect.height - 100, innerHeight - 100 - rect.top),
+          );
+          setPosition({
+            x: 24 + Math.random() * (maxX - 24),
+            y: minY + Math.random() * (maxY - minY),
+          });
+        }
 
         setTypedText("");
         setPhase("moving");
@@ -127,59 +115,32 @@ export function FloatingComment({
 
       return () => window.clearTimeout(timer);
     }
-  }, [
-    phase,
-    typedText,
-    currentComment,
-    comments.length,
-    reduced,
-    safePositions.length,
-  ]);
+  }, [phase, typedText, currentComment, comments.length, reduced]);
 
   if (!comments.length) return null;
 
   return (
     <div
+      ref={root}
       className="floating-comment"
-      style={{
-        "--comment-x": `${currentPosition.x}%`,
-        "--comment-y": `${currentPosition.y}%`,
-      } as CSSProperties}
-      data-position={reduced ? 0 : positionIndex}
+      style={
+        {
+          "--comment-x": `${position.x}px`,
+          "--comment-y": `${position.y}px`,
+        } as CSSProperties
+      }
       data-phase={reduced ? "waiting" : phase}
       aria-hidden="true"
     >
-      <div
-        className="floating-comment-cursor"
-        aria-hidden="true"
-      >
+      <div className="floating-comment-cursor" aria-hidden="true">
         ↖
       </div>
 
-      {showNameOnly && (
-        <div className="floating-comment-name-badge">
-          {username}
-        </div>
-      )}
+      {showNameOnly && <CommentBubble>{username}</CommentBubble>}
 
-      {showTypingBubble && (
-        <div className="floating-comment-bubble is-typing">
-          <span>{typedText}</span>
+      {showTypingBubble && <CommentBubble typing>{typedText}</CommentBubble>}
 
-          <span
-            className="floating-comment-caret"
-            aria-hidden="true"
-          >
-            |
-          </span>
-        </div>
-      )}
-
-      {showFinalBubble && (
-        <div className="floating-comment-bubble">
-          <span>{currentComment}</span>
-        </div>
-      )}
+      {showFinalBubble && <CommentBubble>{currentComment}</CommentBubble>}
     </div>
   );
 }

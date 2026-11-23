@@ -19,4 +19,4 @@ export const siteUrl = configuredUrl
   : undefined;
 export const canIndex = Boolean(siteUrl) && !isPreview;
 export const siteDescription =
-  "The portfolio of Dimas Satria Widjatmiko (dimeees), spanning multimedia, visual work, interfaces, and software.";
+  "Software engineering, interface design, and motion graphics by Dimas Satria Widjatmiko, a software engineering student at Universitas Gadjah Mada.";

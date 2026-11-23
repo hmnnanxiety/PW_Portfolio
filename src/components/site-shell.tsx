@@ -1,41 +1,46 @@
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
-import { isPreview } from "@/lib/site";
+import { profile } from "@/content/profile";
+
+export function Brand({ footer = false }: { footer?: boolean }) {
+  return (
+    <Link className="brand-signature" href="/" aria-label="dimeees, home">
+      <span className="brand-bloom" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <i />
+      </span>
+      dimeees<span className="brand-dot">.</span>
+      {footer && <span className="sr-only"> Portfolio</span>}
+    </Link>
+  );
+}
 
 export function SiteHeader() {
   return (
-    <>
-      {isPreview && (
-        <div className="preview-banner">
-          Brand layer preview · Draft content and layout fixtures · Not for
-          publication
-        </div>
-      )}
-      <header className="site-header page-container">
-        <Link href="/" className="wordmark" aria-label="dimeees — home">
-          dimeees
-        </Link>
+    <header className="masthead">
+      <div className="shell masthead-inner">
+        <Brand />
         <SiteNav />
-      </header>
-    </>
+        <Link href="/contact" className="contact-pill">
+          Get in touch
+        </Link>
+      </div>
+    </header>
   );
 }
+
 export function SiteFooter() {
   return (
-    <footer className="site-footer page-container">
-      <div className="footer-grid">
-        <div>
-          <Link href="/" className="wordmark">
-            dimeees.
-          </Link>
-          <p className="mt-3 text-sm text-muted">© 2026</p>
-        </div>
-        <div className="footer-signature">
-          <p>Yogyakarta, Indonesia</p>
-          <p className="mt-2 text-sm text-muted">
-            built with questionable decisions.
-          </p>
-        </div>
+    <footer className="endnote">
+      <div className="shell footer-inner">
+        <Brand footer />
+        <span>© {new Date().getFullYear()} Dimas Satria Widjatmiko</span>
+        <nav aria-label="Social links">
+          {profile.github && <a href={profile.github}>GitHub</a>}
+          {profile.linkedin && <a href={profile.linkedin}>LinkedIn</a>}
+        </nav>
       </div>
     </footer>
   );

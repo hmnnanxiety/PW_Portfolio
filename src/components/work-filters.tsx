@@ -2,7 +2,7 @@ import { filters } from "@/content/taxonomy";
 
 export function WorkFilters({ active }: { active: string }) {
   return (
-    <nav aria-label="Filter projects by category">
+    <nav data-motion-enter aria-label="Filter projects by category">
       <p className="eyebrow">Browse by discipline</p>
       <ul className="filters">
         {filters.map((filter) => (

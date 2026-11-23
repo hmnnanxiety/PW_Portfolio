@@ -1,28 +1,38 @@
-import { Mascot } from "@/components/mascot";
-import { ContactLinks } from "@/components/contact-links";
+import { profile } from "@/content/profile";
+import { CopyEmailButton } from "@/components/copy-email-button";
 import { pageMetadata } from "@/lib/metadata";
-
 export const metadata = pageMetadata("Contact", "/contact");
 export default function ContactPage() {
   return (
-    <div className="page-container contact-page">
-      <header className="page-intro">
-        <p className="eyebrow">Contact</p>
-        <div className="contact-title">
-          <h1>Get in touch.</h1>
-          <Mascot variant="wink" />
+    <section className="shell contact-sheet">
+      <p className="section-label">Contact</p>
+      <h1>
+        Get in <em>touch.</em>
+      </h1>
+      <p className="personal-lead">
+        For software projects, event collaborations, or a quick hello.
+      </p>
+      {profile.email && (
+        <div className="contact-address">
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <CopyEmailButton email={profile.email} />
         </div>
-        <p className="lead">Email and professional profiles.</p>
-      </header>
-      <div className="split-section page-content">
-        <div>
-          <p className="copy">
-            For projects, collaborations, or a simple hello, use Email. For
-            academic conversations, use School.
-          </p>
-        </div>
-        <ContactLinks copyEmail />
+      )}
+      <div className="social-rows">
+        {[
+          ["GitHub", profile.github],
+          ["LinkedIn", profile.linkedin],
+          ["Instagram", profile.instagram],
+        ].map(
+          ([label, url]) =>
+            url && (
+              <a key={label} href={url}>
+                {label}
+                <span aria-hidden="true">↗</span>
+              </a>
+            ),
+        )}
       </div>
-    </div>
+    </section>
   );
 }

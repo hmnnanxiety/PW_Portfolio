@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
 import { canIndex, siteDescription, siteUrl } from "@/lib/site";
-import "@/styles/globals.css";
+import "@/styles/portfolio.css";
 
 const eudoxus = localFont({
   src: [
@@ -49,7 +49,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={eudoxus.variable}>
+    <html lang="en" data-scroll-behavior="smooth" className={eudoxus.variable}>
       <body>
         <a className="skip-link" href="#main">
           Skip to content

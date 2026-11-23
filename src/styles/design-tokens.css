@@ -1,15 +1,28 @@
 :root {
-  /* Approved brand primitives. Yellow/orange appear only within selected artwork. */
+  /* Approved brand primitives. */
   --ink: #1a1a1a;
   --blue: #2563ff;
   --yellow: #ffc629;
   --orange: #ff7a00;
   --canvas: #faf9f6;
   --paper: #ffffff;
+  --link-on-scene: #1d4ed8;
   --radius-sm: 12px;
   --radius-md: 20px;
   --radius-lg: 32px;
   --radius-pill: 999px;
+  /* Shared framing for cards, major buttons and floating navigation. */
+  --interactive-radius: 7px;
+  --interactive-border: 1px solid var(--ink);
+  --interactive-offset: 5px;
+  --interactive-press: 2px;
+  --interactive-shadow: var(--interactive-offset) var(--interactive-offset) 0
+    var(--ink);
+  --interactive-shadow-pressed: calc(
+      var(--interactive-offset) - var(--interactive-press)
+    )
+    calc(var(--interactive-offset) - var(--interactive-press)) 0 var(--ink);
+  --interactive-duration: 140ms;
   --page-gutter: clamp(20px, 4vw, 64px);
   --content-max: 1440px;
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);

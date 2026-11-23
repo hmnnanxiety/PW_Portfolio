@@ -1,7 +1,6 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve, sep } from "node:path";
 import { projectRecords } from "../src/content/projects/records";
-import { projectBodies } from "../src/content/projects/bodies";
 import { projectCollectionSchema } from "../src/lib/project-schema";
 import { profile } from "../src/content/profile";
 
@@ -21,11 +20,11 @@ function checkAsset(src: string, slug: string) {
     errors.push(`${slug}: missing or invalid public asset ${src}`);
 }
 for (const project of result.data) {
-  if (!(project.slug in projectBodies))
-    errors.push(`${project.slug}: missing MDX registry entry`);
   const bodyPath = resolve("src/content/projects", `${project.slug}.mdx`);
-  if (!existsSync(bodyPath)) errors.push(`${project.slug}: missing MDX body`);
-  else {
+  if (!existsSync(bodyPath)) {
+    if (project.type === "case-study")
+      errors.push(`${project.slug}: missing MDX body`);
+  } else {
     const body = readFileSync(bodyPath, "utf8");
     if (/^# /m.test(body))
       errors.push(`${project.slug}: MDX must start at H2; the layout owns H1`);
@@ -40,16 +39,19 @@ for (const project of result.data) {
   if (project.cover) checkAsset(project.cover.src, project.slug);
   if (project.seo?.image) checkAsset(project.seo.image.src, project.slug);
   for (const media of project.gallery) {
-    checkAsset(media.src, project.slug);
+    if (media.kind !== "youtube") checkAsset(media.src, project.slug);
     if (media.kind === "video") {
       checkAsset(media.poster.src, project.slug);
       if (media.captionsSrc) checkAsset(media.captionsSrc, project.slug);
     }
   }
 }
-for (const slug of Object.keys(projectBodies)) {
+for (const filename of readdirSync("src/content/projects").filter((file) =>
+  file.endsWith(".mdx"),
+)) {
+  const slug = filename.slice(0, -4);
   if (!result.data.some((project) => project.slug === slug))
-    errors.push(`${slug}: orphaned MDX registry entry`);
+    errors.push(`${slug}: orphaned MDX body (add a matching project record)`);
 }
 if (profile.resume) checkAsset(profile.resume, "profile");
 if (errors.length) {
