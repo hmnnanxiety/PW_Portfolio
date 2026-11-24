@@ -1,0 +1,325 @@
+.hero-clothesline {
+  position: relative;
+  max-width: 1040px;
+  margin-block: clamp(36px, 5vw, 62px) 10px;
+}
+
+.clothesline-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--badge-count), minmax(0, 1fr));
+  gap: clamp(15px, 2.15vw, 30px);
+  width: 100%;
+  max-width: calc(var(--badge-count) * 260px);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.clothesline-grid::before,
+.clothesline-grid::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  grid-column: 1/-1;
+  grid-row: 1;
+  inset: 0 0 auto;
+  height: 18px;
+  border-bottom: 1px solid #a598ae;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  pointer-events: none;
+}
+
+.clothesline-grid::after {
+  display: none;
+  grid-row: 2;
+}
+
+.clothesline-badge {
+  --badge-attachment: 17px;
+  --badge-length: 30px;
+  min-width: 0;
+  position: relative;
+  padding-top: var(--badge-attachment);
+}
+
+.clothesline-badge:nth-child(even) {
+  --badge-length: 46px;
+}
+
+.clothesline-grid[data-count="4"]
+  .clothesline-badge:is(:first-child, :last-child) {
+  --badge-attachment: 11px;
+}
+
+.clothesline-grid[data-count="3"]
+  .clothesline-badge:is(:first-child, :last-child) {
+  --badge-attachment: 13px;
+}
+
+.clothesline-grid[data-count="2"] .clothesline-badge {
+  --badge-attachment: 15px;
+}
+
+.clothesline-badge:focus-within {
+  z-index: 2;
+}
+
+.badge-hinge {
+  position: relative;
+  padding-top: var(--badge-length);
+  transform-origin: center top;
+}
+
+.badge-tether,
+.badge-clip {
+  position: absolute;
+  left: 50%;
+  z-index: 1;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.badge-tether {
+  top: 0;
+  width: 1px;
+  height: var(--badge-length);
+  background: #998ba0;
+}
+
+.badge-clip {
+  top: calc(var(--badge-length) - 9px);
+  width: 11px;
+  height: 21px;
+  border: 1px solid #796b83;
+  border-radius: 4px;
+  background: #e4dce9;
+  box-shadow:
+    1px 2px 3px #211f2526,
+    inset 0 0 0 2px #f7f2f7;
+}
+
+.badge-case {
+  position: relative;
+  perspective: 1000px;
+  --badge-radius: 13px;
+}
+
+.badge-preview,
+.badge-turn {
+  transform-style: preserve-3d;
+  transform-origin: center top;
+}
+
+.badge-turn {
+  display: grid;
+}
+
+.badge-face {
+  grid-area: 1/1;
+  min-width: 0;
+  text-align: start;
+  min-height: clamp(11.5rem, 18vw, 14rem);
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--badge-radius);
+  box-shadow:
+    0 14px 20px -13px #32222e55,
+    0 3px 6px #40343d13;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.badge-cover {
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  background: var(--surface);
+  transform: translateZ(0.4px);
+}
+
+.badge-art {
+  overflow: hidden;
+  border-radius: 8px 8px 4px 4px;
+  min-width: 0;
+  aspect-ratio: 1.65;
+  background: #eeeaf3;
+}
+
+.badge-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.badge-caption {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.65rem 0.3rem 0.3rem;
+}
+
+.badge-caption span,
+.badge-discipline {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.badge-caption h2,
+.badge-details h2 {
+  font-size: clamp(0.96rem, 1.35vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+.badge-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+  padding: 0.8rem 0.85rem 0.3rem;
+  background:
+    linear-gradient(139deg, #eee7f4 0%, #f8f5f8 35%, #f9efe6 72%, #efebf4 100%),
+    var(--surface);
+  transform: rotateY(180deg) translateZ(0.4px);
+}
+
+.badge-details .badge-discipline {
+  min-height: 1.1em;
+  padding-inline-end: 1.5rem;
+}
+
+.badge-details p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  color: #514955;
+  font-size: clamp(0.76rem, 1.12vw, 0.88rem);
+  line-height: 1.36;
+}
+
+.badge-project {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  width: fit-content;
+  margin-top: auto;
+  color: var(--link);
+  font-size: 0.81rem;
+  font-weight: 700;
+}
+
+.badge-flip-glyph {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  width: 1.65rem;
+  height: 1.65rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.badge-toggle {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 0;
+  border-radius: var(--badge-radius);
+  background: transparent;
+}
+
+.clothesline-badge[data-flipped="true"] .badge-toggle {
+  bottom: 3.2rem;
+}
+
+.hero-clothesline .designer-pointer {
+  left: auto;
+  right: 2%;
+  top: -25px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .clothesline-grid {
+    animation: badge-line-enter 0.7s
+      var(--ease-brand, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .badge-preview {
+      transition: transform var(--duration-fast, 180ms)
+        var(--ease-brand, cubic-bezier(0.22, 1, 0.36, 1));
+    }
+
+    .clothesline-badge[data-turning="false"]:has(.badge-toggle:hover)
+      .badge-preview {
+      transform: rotateY(8deg);
+    }
+  }
+
+  @keyframes badge-line-enter {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-hinge {
+    transform: none !important;
+  }
+  .badge-turn {
+    transform: none !important;
+  }
+  [data-flipped="true"] .badge-turn {
+    transform: rotateY(180deg) !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-clothesline {
+    max-width: 480px;
+  }
+
+  .clothesline-grid:not([data-count="1"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+
+  .clothesline-grid:is([data-count="3"], [data-count="4"])::after {
+    display: block;
+  }
+
+  .clothesline-grid[data-count] .clothesline-badge:nth-child(n) {
+    --badge-attachment: 15px;
+    --badge-length: 21px;
+  }
+
+  .clothesline-grid[data-count] .clothesline-badge:nth-child(even) {
+    --badge-length: 34px;
+  }
+
+  .clothesline-grid[data-count="1"] .clothesline-badge {
+    --badge-attachment: 17px;
+  }
+
+  .badge-details {
+    padding-inline: 0.65rem;
+  }
+
+  .hero-clothesline .designer-pointer {
+    right: -2px;
+    top: -21px;
+    scale: 0.8;
+  }
+}

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HeroClothesline } from "@/components/hero-clothesline";
 import { ProjectCatalog } from "@/components/project-catalog";
 import { catalogGroups } from "@/content/taxonomy";
 import { getPublishedProjects } from "@/lib/projects";
@@ -15,13 +16,10 @@ import "@/styles/home-sections.css";
 export const dynamic = "force-dynamic";
 
 const disciplines = [
-  {
-    style: "engineering",
-    label: "Software engineering",
-    filter: "engineering",
-  },
-  { style: "design", label: "Interface design", filter: "ui-ux" },
-  { style: "motion", label: "Event motion", filter: "motion-media" },
+  { label: "Software engineering", filter: "engineering" },
+  { label: "Data science", filter: "data-science" },
+  { label: "Interface design", filter: "ui-ux" },
+  { label: "Event motion", filter: "motion-media" },
 ] as const;
 
 export default function Home() {
@@ -30,7 +28,7 @@ export default function Home() {
   );
   const projects = published.filter((project) => project.featured);
   const used = new Set<string>();
-  const prints = disciplines.flatMap((discipline) => {
+  const badges = disciplines.flatMap((discipline) => {
     const group = catalogGroups.find((group) => group.id === discipline.filter);
     const project = projects.find(
       (item) =>
@@ -40,7 +38,15 @@ export default function Home() {
     );
     if (!project?.cover) return [];
     used.add(project.slug);
-    return [{ ...discipline, project, cover: project.cover }];
+    return [
+      {
+        slug: project.slug,
+        title: project.title,
+        label: discipline.label,
+        detail: project.highlights?.brief ?? project.summary,
+        cover: project.cover,
+      },
+    ];
   });
   return (
     <>
@@ -71,41 +77,7 @@ export default function Home() {
             Explore my work <span aria-hidden="true">↓</span>
           </a>
         </div>
-        {prints.length > 0 && (
-          <div
-            className="print-stage"
-            data-count={prints.length}
-            aria-label="Featured projects"
-          >
-            {prints.map((print) => (
-              <Link
-                key={print.style}
-                className={`work-print print-${print.style}`}
-                href={`/work/${print.project.slug}`}
-                aria-label={`View ${print.project.title}`}
-              >
-                <div className="print-image">
-                  <Image
-                    src={print.cover.src}
-                    alt=""
-                    width={print.cover.width}
-                    height={print.cover.height}
-                    unoptimized={print.cover.src.startsWith(
-                      "/portfolio-media/",
-                    )}
-                    sizes="(max-width: 600px) 42vw, 300px"
-                    preload={print.style === "engineering"}
-                  />
-                </div>
-                <span className="print-caption">{print.label}</span>
-              </Link>
-            ))}
-            <div className="designer-pointer" aria-hidden="true">
-              <i />
-              <span>Dimas</span>
-            </div>
-          </div>
-        )}
+        <HeroClothesline projects={badges} />
       </section>
       <LogoStrip />
       <HomeServices projects={published} />
