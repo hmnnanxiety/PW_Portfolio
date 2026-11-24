@@ -2,11 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { catalogFilters, catalogGroups, filters } from "@/content/taxonomy";
 import { filterProjects } from "@/lib/project-repository";
 import type { Project } from "@/lib/project-schema";
 import "@/styles/catalog.css";
+
+const featuredPageSize = 4;
 
 export function CatalogCard({
   project,
@@ -85,14 +88,31 @@ export function ProjectCatalog({
   initialFilter?: string;
 }) {
   const [localFilter, setLocalFilter] = useState("all");
+  const [limit, setLimit] = useState(featuredPageSize);
+  const grid = useRef<HTMLUListElement>(null);
+  const catalogId = useId();
   const active = compact ? localFilter : initialFilter;
   const filtered = filterProjects(projects, active);
   const selected =
     filters.find((group) => group.id === active) ?? catalogFilters[0];
-  const visible = compact ? filtered.slice(0, 4) : filtered;
+  const visible = compact ? filtered.slice(0, limit) : filtered;
+  const nextCount = Math.min(
+    featuredPageSize,
+    filtered.length - visible.length,
+  );
   const visibleFilters = catalogFilters.some((filter) => filter.id === active)
     ? catalogFilters
     : [...catalogFilters, selected];
+  function selectFilter(id: string) {
+    setLocalFilter(id);
+    setLimit(featuredPageSize);
+  }
+
+  function showMore() {
+    flushSync(() => setLimit(limit + featuredPageSize));
+    grid.current?.children[visible.length]?.querySelector("a")?.focus();
+  }
+
   return (
     <div className="project-catalog">
       <div
@@ -100,35 +120,54 @@ export function ProjectCatalog({
         role="group"
         aria-label="Filter projects by discipline"
       >
-        {visibleFilters.map((filter) =>
-          compact ? (
+        {visibleFilters.map((filter) => {
+          const count = filterProjects(projects, filter.id).length;
+          const countId = `${catalogId}-${filter.id}`;
+          const label = (
+            <>
+              {filter.label}
+              <span className="catalog-filter-count" id={countId}>
+                {count}
+                <span className="sr-only">
+                  {" "}
+                  {count === 1 ? "project" : "projects"}
+                </span>
+              </span>
+            </>
+          );
+          return compact ? (
             <button
               key={filter.id}
               type="button"
               aria-pressed={active === filter.id}
-              onClick={() => setLocalFilter(filter.id)}
+              aria-label={filter.label}
+              aria-describedby={countId}
+              onClick={() => selectFilter(filter.id)}
             >
-              {filter.label}
+              {label}
             </button>
           ) : (
             <Link
               key={filter.id}
               scroll={false}
+              aria-label={filter.label}
+              aria-describedby={countId}
               aria-current={active === filter.id ? "page" : undefined}
               href={
                 filter.id === "all" ? "/work" : `/work?category=${filter.id}`
               }
             >
-              {filter.label}
+              {label}
             </Link>
-          ),
-        )}
+          );
+        })}
       </div>
       <p className="catalog-a11y" aria-live="polite" aria-atomic="true">
-        {selected.label}. {visible.length} projects shown.
+        {selected.label}. Showing {visible.length} of {filtered.length}{" "}
+        projects.
       </p>
       {visible.length ? (
-        <ul key={active} className="catalog-grid">
+        <ul key={active} ref={grid} className="catalog-grid">
           {visible.map((project) => (
             <li key={project.slug}>
               <CatalogCard project={project} heading={compact ? "h3" : "h2"} />
@@ -144,7 +183,7 @@ export function ProjectCatalog({
           </p>
           {active !== "all" &&
             (compact ? (
-              <button type="button" onClick={() => setLocalFilter("all")}>
+              <button type="button" onClick={() => selectFilter("all")}>
                 Show all selected work
               </button>
             ) : (
@@ -152,6 +191,13 @@ export function ProjectCatalog({
                 Show all projects
               </Link>
             ))}
+        </div>
+      )}
+      {nextCount > 0 && (
+        <div className="catalog-more">
+          <button className="quiet-button" type="button" onClick={showMore}>
+            Show {nextCount} more {nextCount === 1 ? "project" : "projects"}
+          </button>
         </div>
       )}
     </div>

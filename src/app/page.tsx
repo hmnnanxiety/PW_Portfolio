@@ -2,7 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { ProjectCatalog } from "@/components/project-catalog";
 import { catalogGroups } from "@/content/taxonomy";
-import { getFeaturedProjects } from "@/lib/projects";
+import { getPublishedProjects } from "@/lib/projects";
+import {
+  HomeSkills,
+  HomeAbout,
+  HomeContact,
+  MotionSpotlight,
+} from "@/components/home-sections";
+import "@/styles/home-sections.css";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +24,10 @@ const disciplines = [
 ] as const;
 
 export default function Home() {
-  const projects = getFeaturedProjects();
+  const published = getPublishedProjects().sort(
+    (a, b) => (a.featuredOrder ?? Infinity) - (b.featuredOrder ?? Infinity),
+  );
+  const projects = published.filter((project) => project.featured);
   const used = new Set<string>();
   const prints = disciplines.flatMap((discipline) => {
     const group = catalogGroups.find((group) => group.id === discipline.filter);
@@ -96,7 +106,9 @@ export default function Home() {
           </div>
         )}
       </section>
+      <HomeSkills projects={published} />
       <section
+        tabIndex={-1}
         id="selected-work"
         className="shell work-section"
         aria-labelledby="selected-title"
@@ -109,15 +121,9 @@ export default function Home() {
         </div>
         <ProjectCatalog projects={projects} compact />
       </section>
-      <section className="shell invitation">
-        <div>
-          <h2>Have a project in mind?</h2>
-          <p>I’d love to hear about it.</p>
-        </div>
-        <Link className="ink-button" href="/contact">
-          Get in touch
-        </Link>
-      </section>
+      <MotionSpotlight projects={published} />
+      <HomeAbout />
+      <HomeContact />
     </>
   );
 }

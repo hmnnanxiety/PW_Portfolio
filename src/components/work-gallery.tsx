@@ -16,7 +16,15 @@ function mediaLabel(media: MediaAsset, index: number) {
   );
 }
 
-function ClipPlayer({ id, title }: { id: string; title: string }) {
+export function ClipPlayer({
+  id,
+  title,
+  poster,
+}: {
+  id: string;
+  title: string;
+  poster?: string;
+}) {
   const [playing, setPlaying] = useState(false);
   if (playing)
     return (
@@ -37,7 +45,7 @@ function ClipPlayer({ id, title }: { id: string; title: string }) {
       aria-label={`Play ${title}`}
     >
       <Image
-        src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+        src={poster ?? `https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
         alt=""
         width={480}
         height={360}

@@ -29,6 +29,7 @@
 }
 .catalog-filters :is(button, a) {
   display: inline-flex;
+  gap: 0.4rem;
   align-items: center;
   justify-content: center;
   min-height: 44px;
@@ -46,6 +47,20 @@
     background 0.2s,
     color 0.2s,
     border-color 0.2s;
+}
+.catalog-filter-count {
+  font-size: 0.76em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.catalog-more {
+  display: flex;
+  justify-content: center;
+  padding-block-start: 2rem;
+}
+.catalog-more button {
+  min-height: 44px;
+  color: var(--foreground);
 }
 .catalog-filters :is([aria-current="page"], [aria-pressed="true"]) {
   color: white;

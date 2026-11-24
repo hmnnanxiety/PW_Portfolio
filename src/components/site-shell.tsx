@@ -23,9 +23,6 @@ export function SiteHeader() {
       <div className="shell masthead-inner">
         <Brand />
         <SiteNav />
-        <Link href="/contact" className="contact-pill">
-          Get in touch
-        </Link>
       </div>
     </header>
   );
