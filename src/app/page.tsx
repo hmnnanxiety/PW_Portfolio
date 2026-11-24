@@ -8,6 +8,7 @@ import {
   HomeContact,
   MotionSpotlight,
 } from "@/components/home-sections";
+import { LogoStrip } from "@/components/logo-strip";
 import { HomeServices } from "@/components/home-services";
 import "@/styles/home-sections.css";
 
@@ -106,6 +107,7 @@ export default function Home() {
           </div>
         )}
       </section>
+      <LogoStrip />
       <HomeServices projects={published} />
       <section
         tabIndex={-1}

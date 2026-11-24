@@ -12,3 +12,7 @@
 The comparison used stepped scroll samples. The reference’s exact easing, trigger distances, and breakpoint rules were unmeasured.
 
 The dimeees stack uses the portfolio’s four existing disciplines and published project artwork. The motion is scrubbed with GSAP and the sticky region releases through normal layout. At narrow widths, or when the tallest card and rear layers cannot fit below the masthead, the cards use normal flow. Reduced motion displays the complete list. Keyboard focus brings a card to its readable position in document order.
+
+Each handoff lifts the outgoing card and uncovers the next from the bottom up. The incoming folder starts at 8° around a pivot near its bottom edge. The same scroll progress drives the wipe and tilt in either direction. The project insert has its own disclosure state and stays open across handoffs. Fine-pointer users get two decorative parallax layers and a local spotlight. Touch and reduced motion use the static background.
+
+Edit the eight logo placeholders in `src/content/collaborators.ts`. Each entry accepts a label and an optional local image path. The two tracks run in opposite directions, pause together, and become a static wrapping grid under reduced motion.

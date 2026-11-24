@@ -1,3 +1,53 @@
+.services-stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.services-atmosphere {
+  position: absolute;
+  z-index: -1;
+  inset: -35px -20px -26px;
+  pointer-events: none;
+  overflow: clip;
+}
+
+.services-atmosphere span {
+  position: absolute;
+  width: min(24vw, 19rem);
+  aspect-ratio: 1.15;
+  border: 1px solid #b2a5be60;
+  border-radius: 1.25rem;
+  background: #eeeaf377;
+}
+
+.services-atmosphere span:first-child {
+  left: 1%;
+  top: 20%;
+  rotate: -12deg;
+}
+
+.services-atmosphere span:last-child {
+  right: 1%;
+  bottom: 14px;
+  rotate: 9deg;
+  background: #f6ede58f;
+}
+
+.service-wipe {
+  display: grid;
+  perspective: 1100px;
+}
+
+.service-card {
+  transform-origin: center 92%;
+}
+
+@media (max-width: 520px) {
+  .services-atmosphere {
+    inset-inline: 0;
+  }
+}
+
 .services-stack-list {
   display: grid;
   gap: 1rem;
@@ -16,10 +66,12 @@
     overflow-anchor: none;
   }
 
-  .services-stack[data-stacked] .services-stack-list {
+  .services-stack[data-stacked] .services-stage {
     position: sticky;
     top: var(--services-offset);
-    isolation: isolate;
+  }
+
+  .services-stack[data-stacked] .services-stack-list {
     padding-block-end: var(--services-depth);
     gap: 0;
   }
@@ -47,6 +99,18 @@
     [data-service-reveal] {
     transform: none !important;
     opacity: 1 !important;
+  }
+
+  .services-stack[data-stacked]
+    .service-slot:has(:focus-visible)
+    .service-wipe {
+    clip-path: none !important;
+  }
+
+  .services-stack[data-stacked]
+    .service-slot:has(:focus-visible)
+    .service-card {
+    transform: none !important;
   }
 
   @supports (animation-timeline: view()) {

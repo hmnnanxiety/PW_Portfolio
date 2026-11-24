@@ -29,6 +29,9 @@
 }
 
 .service-card {
+  --folder-paper: var(--surface);
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-rows: 1fr auto;
   gap: clamp(23px, 3vw, 38px);
@@ -36,22 +39,63 @@
   padding: clamp(22px, 3.5vw, 46px);
   border: 1px solid var(--line);
   border-radius: 1.25rem;
-  background: var(--surface);
+  background: var(--folder-paper);
   box-shadow:
     0 14px 20px -13px #32222e40,
     0 3px 6px #40343d0d;
 }
 
 .service-card[data-service="data-science"] {
-  background: #efede9;
+  --folder-paper: #efede9;
 }
 
 .service-card[data-service="ui-ux"] {
-  background: #eeeaf3;
+  --folder-paper: #eeeaf3;
 }
 
 .service-card[data-service="motion-media"] {
-  background: #f6ede5;
+  --folder-paper: #f6ede5;
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: -12px 5% auto auto;
+  width: clamp(54px, 13%, 132px);
+  height: 12px;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 10px 11px 0 0;
+  background: var(--folder-paper);
+  pointer-events: none;
+}
+
+.service-spotlight {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  overflow: clip;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.service-light {
+  position: absolute;
+  inline-size: 22rem;
+  aspect-ratio: 1;
+  margin: -11rem;
+  background: radial-gradient(circle, rgb(174 150 202 / 17%), transparent 66%);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .service-spotlight {
+    transition: opacity var(--duration-base, 320ms) ease-out;
+  }
+
+  .service-card[data-lit] .service-spotlight {
+    opacity: 1;
+  }
 }
 
 .service-card-intro h3 {

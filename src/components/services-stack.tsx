@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, type ReactNode } from "react";
 import { useReducedMotion } from "@/components/use-reduced-motion";
+import { animateServicesPointer } from "@/components/services-parallax";
 import "@/styles/services-stack.css";
 
 const desktop = "(min-width: 800px)";
@@ -43,9 +44,24 @@ function animateStack(
   root.style.setProperty("--services-track", `${list.offsetHeight + travel}px`);
 
   slots.forEach((slot, index) => {
+    const wipe = slot.querySelector(".service-wipe");
+    const folder = slot.querySelector(".service-card");
     const reveals = slot.querySelectorAll("[data-service-reveal]");
     gsap.set(slot, { ...cardPose(index), zIndex: slots.length - index });
     gsap.set(reveals, { opacity: 0, y: 8 });
+    if (index > 0) {
+      timeline.fromTo(
+        folder,
+        { rotateX: 8 },
+        {
+          rotateX: 0,
+          duration: handoff,
+          ease: "power2.out",
+          immediateRender: false,
+        },
+        startTimes[index - 1],
+      );
+    }
     const revealStart =
       index === 0 ? entry * 0.16 : startTimes[index - 1] + handoff * 0.43;
     timeline.to(
@@ -74,6 +90,17 @@ function animateStack(
 
     if (index < slots.length - 1) {
       const start = startTimes[index];
+      timeline.fromTo(
+        wipe,
+        { clipPath: "inset(-24% -5% -12% -5%)" },
+        {
+          clipPath: "inset(-24% -5% 100% -5%)",
+          duration: handoff,
+          ease: "power2.inOut",
+          immediateRender: false,
+        },
+        start,
+      );
       timeline.to(
         slot,
         {
@@ -152,6 +179,7 @@ function animateStack(
 export function ServicesStack({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
+  const sceneRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -217,11 +245,27 @@ export function ServicesStack({ children }: { children: ReactNode }) {
     };
   }, [reduceMotion]);
 
+  useEffect(() => {
+    const scene = sceneRef.current;
+    if (!scene || reduceMotion) return;
+    const matches = gsap.matchMedia();
+    matches.add("(hover: hover) and (pointer: fine)", () =>
+      animateServicesPointer(scene),
+    );
+    return () => matches.revert();
+  }, [reduceMotion]);
+
   return (
     <div ref={rootRef} className="services-stack">
-      <ol ref={listRef} className="services-stack-list" role="list">
-        {children}
-      </ol>
+      <div ref={sceneRef} className="services-stage">
+        <div className="services-atmosphere" aria-hidden="true">
+          <span />
+          <span />
+        </div>
+        <ol ref={listRef} className="services-stack-list" role="list">
+          {children}
+        </ol>
+      </div>
     </div>
   );
 }

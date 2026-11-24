@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ServiceFolder } from "@/components/service-folder";
 import { ServicesStack } from "@/components/services-stack";
 import { catalogGroups } from "@/content/taxonomy";
 import { filterProjects } from "@/lib/project-repository";
@@ -48,72 +49,81 @@ function ServiceCard({ id, title, projects }: ServiceCardProps) {
 
   return (
     <li className="service-slot">
-      <article
-        className="service-card"
-        data-service={id}
-        aria-labelledby={`service-${id}`}
-      >
-        <header className="service-card-intro">
-          <h3 id={`service-${id}`}>{title}</h3>
-          <p>{summary}</p>
-        </header>
-        <div
-          className="service-card-details"
-          data-has-previews={previews.length > 0}
+      <div className="service-wipe">
+        <article
+          className="service-card"
+          data-service={id}
+          aria-labelledby={`service-${id}`}
         >
-          <div className="service-proof">
-            {proof && (
-              <p data-service-reveal>
-                <strong>{lead.title}</strong>
-                {proof}
-              </p>
-            )}
-            <ul
-              className="service-tags"
-              role="list"
-              aria-label="Skills and tools"
-              data-service-reveal
-            >
-              {skills.map((skill) => (
-                <li key={skill}>{skill}</li>
-              ))}
-            </ul>
-            {lead && (
-              <Link
-                className="home-text-link"
-                href={`/work?category=${id}`}
-                aria-label={`See related work in ${title}`}
+          <span className="service-spotlight" aria-hidden="true">
+            <span className="service-light" />
+          </span>
+          <header className="service-card-intro">
+            <h3 id={`service-${id}`}>{title}</h3>
+            <p>{summary}</p>
+          </header>
+          <div
+            className="service-card-details"
+            data-has-previews={previews.length > 0}
+          >
+            <div className="service-proof">
+              {proof && (
+                <p data-service-reveal>
+                  <strong>{lead.title}</strong>
+                  {proof}
+                </p>
+              )}
+              <ul
+                className="service-tags"
+                role="list"
+                aria-label="Skills and tools"
                 data-service-reveal
               >
-                See related work
-              </Link>
+                {skills.map((skill) => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+              {lead && (
+                <Link
+                  className="home-text-link"
+                  href={`/work?category=${id}`}
+                  aria-label={`See related work in ${title}`}
+                  data-service-reveal
+                >
+                  See related work
+                </Link>
+              )}
+            </div>
+            {previews.length > 0 && (
+              <ServiceFolder service={title}>
+                <ul
+                  className="service-previews"
+                  aria-label="Project previews"
+                  role="list"
+                >
+                  {previews.map(({ title, slug, cover }) => (
+                    <li key={slug} data-service-reveal>
+                      <Link href={`/work/${slug}`}>
+                        <Image
+                          src={cover.src}
+                          width={cover.width}
+                          height={cover.height}
+                          alt=""
+                          sizes="(min-width: 800px) 24vw, 80vw"
+                          unoptimized={cover.src.startsWith(
+                            "/portfolio-media/",
+                          )}
+                        />
+                        <span>{title}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </ServiceFolder>
             )}
           </div>
-          {previews.length > 0 && (
-            <ul
-              className="service-previews"
-              aria-label="Project previews"
-              role="list"
-            >
-              {previews.map(({ title, slug, cover }) => (
-                <li key={slug} data-service-reveal>
-                  <Link href={`/work/${slug}`}>
-                    <Image
-                      src={cover.src}
-                      width={cover.width}
-                      height={cover.height}
-                      alt=""
-                      sizes="(min-width: 800px) 24vw, 80vw"
-                      unoptimized={cover.src.startsWith("/portfolio-media/")}
-                    />
-                    <span>{title}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </article>
+        </article>
+      </div>
     </li>
   );
 }
