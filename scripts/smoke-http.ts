@@ -9,7 +9,17 @@ async function main() {
   }
   const home = await page("/");
   assert.match(home, /id="intro-title"/);
-  assert.match(home, /id="selected-work"/);
+  assert.match(home, /id="services"/);
+  assert.match(home, /href="#services"/);
+  assert.match(home, /id="skills"/);
+  assert.ok(
+    home.indexOf('id="service-engineering"') <
+      home.indexOf('id="service-motion-media"'),
+  );
+  assert.ok(
+    home.indexOf('id="service-motion-media"') <
+      home.indexOf('id="selected-work"'),
+  );
   for (const path of ["/about", "/contact", "/work", "/dev"]) {
     assert.equal(
       ((await page(path)).match(/<h1(?:\s|>)/g) ?? []).length,

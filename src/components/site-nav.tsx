@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const sections = [
-  ["skills", "Skills"],
+  ["services", "Services"],
   ["selected-work", "Work"],
   ["about", "About"],
 ] as const;

@@ -4,11 +4,11 @@ import { ProjectCatalog } from "@/components/project-catalog";
 import { catalogGroups } from "@/content/taxonomy";
 import { getPublishedProjects } from "@/lib/projects";
 import {
-  HomeSkills,
   HomeAbout,
   HomeContact,
   MotionSpotlight,
 } from "@/components/home-sections";
+import { HomeServices } from "@/components/home-services";
 import "@/styles/home-sections.css";
 
 export const dynamic = "force-dynamic";
@@ -106,7 +106,7 @@ export default function Home() {
           </div>
         )}
       </section>
-      <HomeSkills projects={published} />
+      <HomeServices projects={published} />
       <section
         tabIndex={-1}
         id="selected-work"

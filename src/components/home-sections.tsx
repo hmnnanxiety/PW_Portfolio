@@ -1,83 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { catalogGroups } from "@/content/taxonomy";
 import { profile } from "@/content/profile";
 import { ClipPlayer } from "@/components/work-gallery";
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { youtubeVideoId } from "@/lib/youtube";
 import type { Project } from "@/lib/project-schema";
-
-const descriptions: Record<string, string> = {
-  engineering:
-    "I build websites and interfaces, from travel guides to tools that bring public data into the browser.",
-  "data-science":
-    "I work with public datasets and write Python pipelines that make dashboard data easier to find and reuse.",
-  "ui-ux":
-    "I use Figma to work through layouts, prototype interactions, and design components for the web.",
-  "motion-media":
-    "I edit event films and create the motion graphics, visual effects, and animated characters that go into them.",
-};
-
-export function HomeSkills({ projects }: { projects: Project[] }) {
-  return (
-    <section
-      id="skills"
-      tabIndex={-1}
-      className="shell practice-section"
-      aria-labelledby="skills-title"
-    >
-      <h2 className="section-title" id="skills-title">
-        What I do<span>.</span>
-      </h2>
-      <div className="practice-list">
-        {catalogGroups.map((group, index) => {
-          const examples = projects.filter((project) =>
-            project.categories.some((category) =>
-              group.categories.includes(category),
-            ),
-          );
-          return (
-            <details className="practice" key={group.id} open={index === 0}>
-              <summary>
-                {group.label}
-                <span aria-hidden="true" className="practice-toggle" />
-              </summary>
-              <div className="practice-content">
-                <p>{descriptions[group.id]}</p>
-                {examples.length > 0 && (
-                  <ul
-                    className="practice-examples"
-                    aria-label={group.label + " projects"}
-                  >
-                    {examples.slice(0, 2).map((project) => (
-                      <li key={project.slug}>
-                        <Link href={`/work/${project.slug}`}>
-                          {project.cover && (
-                            <Image
-                              src={project.cover.src}
-                              width={54}
-                              height={36}
-                              alt=""
-                              sizes="54px"
-                              unoptimized={project.cover.src.startsWith(
-                                "/portfolio-media/",
-                              )}
-                            />
-                          )}
-                          {project.title}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </details>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
 
 export function MotionSpotlight({ projects }: { projects: Project[] }) {
   const project = projects.find(
