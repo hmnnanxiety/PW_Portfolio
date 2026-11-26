@@ -18,14 +18,7 @@ export function Brand({ footer = false }: { footer?: boolean }) {
 }
 
 export function SiteHeader() {
-  return (
-    <header className="masthead">
-      <div className="shell masthead-inner">
-        <Brand />
-        <SiteNav />
-      </div>
-    </header>
-  );
+  return <SiteNav brand={<Brand />} />;
 }
 
 export function SiteFooter() {
