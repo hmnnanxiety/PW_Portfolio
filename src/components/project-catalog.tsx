@@ -24,12 +24,25 @@ export function CatalogCard({
   const groups = catalogGroups.filter((group) =>
     project.categories.some((id) => group.categories.includes(id)),
   );
+  const tags = Array.from(
+    new Set([
+      ...groups.map((group) => group.label),
+      ...project.tags,
+      ...(project.tools ?? []),
+    ]),
+  ).slice(0, 3);
+  const links = project.links;
+  const secondary = [
+    { href: links?.live, label: "Open live project" },
+    { href: links?.external, label: "Related project link" },
+    { href: links?.github, label: "View code" },
+  ].find((link) => link.href);
   const clips = project.gallery.filter(
     (media) => media.kind !== "image",
   ).length;
   const cover = project.cover;
-  const card = (
-    <>
+  return (
+    <article className="catalog-card">
       <div className="catalog-cover">
         {cover ? (
           <Image
@@ -45,6 +58,13 @@ export function CatalogCard({
             {project.title.slice(0, 1)}
           </span>
         )}
+        {tags.length > 0 && (
+          <ul className="catalog-tags" aria-label="Project tags">
+            {tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+        )}
         {clips > 0 && (
           <span className="catalog-clip-count">
             <span aria-hidden="true">▶</span>
@@ -53,28 +73,40 @@ export function CatalogCard({
         )}
       </div>
       <div className="catalog-card-info">
-        <p className="catalog-category">
-          {groups.map((group) => group.label).join(" / ")}
-          {project.year && (
-            <>
-              {" "}
-              <span aria-hidden="true">·</span> {project.year}
-            </>
+        <div className="catalog-title-row">
+          <Heading>{project.title}</Heading>
+          {project.year && <span>{project.year}</span>}
+        </div>
+        {project.summary && (
+          <p className="catalog-summary">{project.summary}</p>
+        )}
+        <div className="catalog-actions">
+          {preview ? (
+            <span className="ink-button">View project</span>
+          ) : (
+            <Link
+              className="ink-button catalog-project-link"
+              href={`/work/${project.slug}`}
+              aria-label={`View project: ${project.title}`}
+            >
+              View project
+            </Link>
           )}
-        </p>
-        <Heading>{project.title}</Heading>
-        {project.role?.length ? (
-          <p className="catalog-role">{project.role[0]}</p>
-        ) : null}
+          {secondary &&
+            (preview ? (
+              <span className="quiet-button">{secondary.label}</span>
+            ) : (
+              <a
+                className="quiet-button"
+                href={secondary.href}
+                aria-label={`${secondary.label}: ${project.title}`}
+              >
+                {secondary.label} <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+        </div>
       </div>
-    </>
-  );
-  return preview ? (
-    <div className="catalog-card">{card}</div>
-  ) : (
-    <Link href={`/work/${project.slug}`} className="catalog-card">
-      {card}
-    </Link>
+    </article>
   );
 }
 
