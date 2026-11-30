@@ -2,68 +2,55 @@
 
 import { useEffect, useRef } from "react";
 
-const title = "FEATURED WORKS";
-const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+const title = "Featured Works";
+const alphabet = "abcdefghijklmnopqrstuvwxyz";
 
 export function FeaturedMarquee() {
-  const scene = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const root = scene.current;
     const line = track.current;
-    if (!root || !line) return;
-    const letters = Array.from(line.children) as HTMLElement[];
-    const motion = matchMedia(
-      "(prefers-reduced-motion: no-preference) and (min-height: 480px)",
-    );
+    if (!line) return;
+    const words = Array.from(line.children) as HTMLElement[];
+    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     let frame = 0;
-    let width = 0;
-    let lastProgress = -1;
 
     function update() {
       frame = 0;
-      const box = root!.getBoundingClientRect();
-      const progress = motion.matches
-        ? Math.min(
-            1,
-            Math.max(
-              0,
-              (innerHeight * 0.5 - box.top) /
-                Math.max(1, box.height - innerHeight * 0.5),
-            ),
-          )
-        : 0.5;
-      if (progress === lastProgress && box.width === width) return;
-      width = box.width;
-      lastProgress = progress;
-      const travel = (0.5 - progress) * 0.96;
-      line!.style.translate = `${travel * width}px`;
-      letters.forEach((letter, index) => {
-        const character = title[index];
-        const position = travel + (index / (title.length - 1) - 0.5) * 0.7;
-        const bend = Math.min(1, Math.abs(travel) * 3);
-        letter.style.transform = `translateY(${position ** 2 * bend * 2.7}em) rotate(${position * bend * 27}deg)`;
-        const readable = Math.abs(travel) < 0.15 || Math.abs(position) < 0.22;
-        const tick = Math.floor(progress * 90);
-        const value =
-          readable || character === " "
-            ? character
-            : glyphs[
-                (index * 13 + tick * 17 + ((index * tick) % 19)) % glyphs.length
-              ];
-        if (letter.textContent !== value) letter.textContent = value;
+      if (!line || !motion.matches) return;
+      const box = line.parentElement!.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > innerHeight) return;
+      const step = words[1].offsetLeft - words[0].offsetLeft;
+      if (!step) return;
+      const distance = (innerHeight - box.top) * 1.22;
+      const offset = distance % step;
+      line.style.transform = `translate3d(${-offset}px,0,0)`;
+      words.forEach((word, index) => {
+        const center = index * step - offset + word.offsetWidth / 2;
+        const position = (center - box.width / 2) / box.width;
+        word.style.transform = `skewX(${Math.max(-5, Math.min(5, position * 6))}deg)`;
+        const label = word.firstElementChild as HTMLElement;
+        const letters = title.split("");
+        if (Math.abs(position) > 0.54) {
+          const tick = Math.floor(distance / 65) + index;
+          const slot = 1 + tick % 6;
+          letters[slot] = alphabet[(tick * 7) % alphabet.length];
+        }
+        const value = letters.join("");
+        if (label.textContent !== value) label.textContent = value;
       });
     }
-
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update);
     }
-    update();
+    const observer = new ResizeObserver(schedule);
+    observer.observe(line);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     motion.addEventListener("change", schedule);
+    update();
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
@@ -72,12 +59,14 @@ export function FeaturedMarquee() {
   }, []);
 
   return (
-    <div className="featured-marquee" ref={scene}>
+    <div className="featured-marquee">
       <h2 id="selected-title">
         <span className="sr-only">Featured works</span>
         <span className="featured-marquee-track" ref={track} aria-hidden="true">
-          {Array.from(title, (character, index) => (
-            <span key={index}>{character}</span>
+          {[0, 1, 2, 3].map((copy) => (
+            <span className="featured-repeat" key={copy}>
+              <span>{title}</span><b>!</b>
+            </span>
           ))}
         </span>
       </h2>
