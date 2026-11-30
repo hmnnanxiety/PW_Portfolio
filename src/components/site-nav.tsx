@@ -14,7 +14,7 @@ import "@/styles/site-nav.css";
 const sections = [
   ["selected-work", "Work"],
   ["services", "Services"],
-  ["about", "About"],
+  ["catalog", "Catalog"],
 ] as const;
 const destinations = [...sections, ["contact", "Contact"]] as const;
 const foldBuffer = 12;

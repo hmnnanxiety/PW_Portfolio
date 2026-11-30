@@ -98,7 +98,7 @@ export function HomeContact() {
       aria-labelledby="contact-title"
     >
       <div>
-        <h2 id="contact-title">Have a project in mind?</h2>
+        <h2 id="contact-title">What are you working on?</h2>
         {profile.email && (
           <div className="home-email">
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
