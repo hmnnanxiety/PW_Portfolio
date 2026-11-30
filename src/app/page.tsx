@@ -2,9 +2,9 @@ import Image from "next/image";
 import { MotionLink as Link } from "@/components/route-curtain";
 import { ProjectCatalog } from "@/components/project-catalog";
 import { getPublishedProjects } from "@/lib/projects";
-import { HomeContact, MotionSpotlight } from "@/components/home-sections";
+import { HomeContact } from "@/components/home-sections";
 import { ScrollIntroduction } from "@/components/scroll-introduction";
-import { coverPreview } from "@/lib/cover-preview";
+import { FeaturedMarquee } from "@/components/featured-marquee";
 import { HomeServices } from "@/components/home-services";
 import "@/styles/home-sections.css";
 import "@/styles/motion-edition.css";
@@ -16,9 +16,6 @@ export default function Home() {
     (a, b) => (a.featuredOrder ?? Infinity) - (b.featuredOrder ?? Infinity),
   );
   const projects = published.filter((project) => project.featured);
-  const engineering = projects.find(
-    (p) => p.cover && p.categories.includes("software"),
-  );
   return (
     <>
       <section
@@ -75,39 +72,12 @@ export default function Home() {
       <section
         tabIndex={-1}
         id="selected-work"
-        className="shell work-section"
+        className="featured-section"
         aria-labelledby="selected-title"
       >
-        <div className="work-title">
-          <h2 id="selected-title">
-            Featured works<span>.</span>
-          </h2>
-          <a href="#services">What I do ↓</a>
-        </div>
-        <div className="featured-pair">
-          {engineering?.cover && (
-            <Link
-              className="featured-engineering"
-              href={`/work/${engineering.slug}`}
-            >
-              <Image
-                src={coverPreview(engineering.cover.src)}
-                unoptimized={engineering.cover.src.startsWith(
-                  "/portfolio-media/",
-                )}
-                width={engineering.cover.width}
-                height={engineering.cover.height}
-                sizes="(max-width: 760px) 90vw, 48vw"
-                alt={engineering.cover.alt}
-              />
-              <span>Software engineering</span>
-              <h3>{engineering.title} ↗</h3>
-            </Link>
-          )}
-          <MotionSpotlight projects={published} />
-        </div>
+        <FeaturedMarquee />
+        <HomeServices projects={published} />
       </section>
-      <HomeServices projects={published} />
       <section
         className="shell work-section parallax-catalog"
         id="catalog"

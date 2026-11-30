@@ -10,7 +10,8 @@ async function main() {
   const home = await page("/");
   assert.match(home, /id="intro-title"/);
   assert.match(home, /id="services"/);
-  assert.match(home, /href="#services"/);
+  assert.match(home, /id="selected-title"/);
+  assert.match(home, /class="featured-marquee"/);
   assert.match(home, /id="skills"/);
   assert.ok(
     home.indexOf('id="service-engineering"') <

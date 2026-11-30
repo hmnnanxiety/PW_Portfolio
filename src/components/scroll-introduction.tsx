@@ -10,14 +10,12 @@ export function ScrollIntroduction() {
   useEffect(() => {
     const root = section.current;
     if (!root) return;
-    const letters = Array.from(
-      root.querySelectorAll<HTMLElement>(".intro-letter"),
-    );
+    const words = Array.from(root.querySelectorAll<HTMLElement>(".intro-word"));
     const motion = matchMedia(
       "(prefers-reduced-motion: no-preference) and (min-height: 480px)",
     );
     let frame = 0;
-    let shown = letters.length;
+    let shown = words.length;
     function update() {
       frame = 0;
       const box = root!.getBoundingClientRect();
@@ -25,12 +23,12 @@ export function ScrollIntroduction() {
       const lead = innerHeight * 0.36;
       const next = motion.matches
         ? Math.round(
-            letters.length *
+            words.length *
               Math.max(0, Math.min(1, (lead - box.top) / (distance + lead))),
           )
-        : letters.length;
+        : words.length;
       for (let i = Math.min(next, shown); i < Math.max(next, shown); i++) {
-        letters[i].toggleAttribute("data-waiting", i >= next);
+        words[i].toggleAttribute("data-waiting", i >= next);
       }
       shown = next;
     }
@@ -56,13 +54,7 @@ export function ScrollIntroduction() {
           <span aria-hidden="true">
             {introduction.split(" ").map((word, index) => (
               <span key={index}>
-                <span className="intro-word">
-                  {Array.from(word, (letter, i) => (
-                    <span className="intro-letter" key={i}>
-                      {letter}
-                    </span>
-                  ))}
-                </span>{" "}
+                <span className="intro-word">{word}</span>{" "}
               </span>
             ))}
           </span>
