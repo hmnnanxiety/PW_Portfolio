@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { MotionLink as Link } from "@/components/route-curtain";
 import { ProjectCatalog } from "@/components/project-catalog";
 import { getPublishedProjects } from "@/lib/projects";
 import {
@@ -38,19 +38,51 @@ export default function Home() {
             Dimas Satria Widjatmiko
           </p>
           <h1 id="intro-title">
-            <span>Software</span>
-            <em>&amp; motion.</em>
+            <span>I build for the web.</span>
+            <em>I edit for the stage.</em>
           </h1>
-          <p className="intro-summary">
-            I study software engineering at UGM, build web apps, and edit films
-            for live events.
+          <div className="edition-stills" aria-hidden="true">
+            {projects
+              .filter(
+                (project) =>
+                  project.cover &&
+                  !project.cover.src.startsWith("/portfolio-media/"),
+              )
+              .slice(0, 3)
+              .map(
+                ({ slug, cover }) =>
+                  cover && (
+                    <Image
+                      key={slug}
+                      src={cover.src}
+                      width={112}
+                      height={76}
+                      sizes="112px"
+                      alt=""
+                    />
+                  ),
+              )}
+          </div>
+          <div className="edition-byline">
+            <span>Software engineering student at UGM</span>
+            <Link href="/work">
+              Explore the work <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+      <div className="shell edition-reel">
+        <div>
+          <p className="edition-statement">
+            I build web apps, work with data, and cut films for{" "}
+            <em>live events.</em>
           </p>
-          <a className="ink-button" href="#selected-work">
-            Explore my work <span aria-hidden="true">↓</span>
+          <a className="home-text-link" href="#services">
+            My services ↓
           </a>
         </div>
         <MotionSpotlight projects={published} />
-      </section>
+      </div>
       <section
         tabIndex={-1}
         id="selected-work"

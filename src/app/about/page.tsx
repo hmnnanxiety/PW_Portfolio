@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { MotionLink as Link } from "@/components/route-curtain";
 import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata("About", "/about");
 

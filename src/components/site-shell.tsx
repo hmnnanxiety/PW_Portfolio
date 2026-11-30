@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { MotionLink as Link } from "@/components/route-curtain";
 import { SiteNav } from "@/components/site-nav";
 import { profile } from "@/content/profile";
 

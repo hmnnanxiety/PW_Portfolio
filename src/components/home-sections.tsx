@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { coverPreview } from "@/lib/cover-preview";
-import Link from "next/link";
+import { MotionLink as Link } from "@/components/route-curtain";
 import { profile } from "@/content/profile";
 import { ClipPlayer } from "@/components/work-gallery";
 import { CopyEmailButton } from "@/components/copy-email-button";

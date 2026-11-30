@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { coverPreview } from "@/lib/cover-preview";
-import Link from "next/link";
+import { MotionLink as Link } from "@/components/route-curtain";
 import { ServiceFolder } from "@/components/service-folder";
 import { ServicesStack } from "@/components/services-stack";
 import { catalogGroups } from "@/content/taxonomy";

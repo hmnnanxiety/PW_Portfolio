@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { MotionLink as Link } from "@/components/route-curtain";
 import { notFound } from "next/navigation";
 import { WorkGallery } from "@/components/work-gallery";
 import { catalogGroups } from "@/content/taxonomy";

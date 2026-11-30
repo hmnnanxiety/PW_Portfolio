@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { MotionLink as Link } from "@/components/route-curtain";
 export default function NotFound() {
   return (
     <section className="shell contact-sheet">

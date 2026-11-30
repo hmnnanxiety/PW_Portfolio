@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { coverPreview } from "@/lib/cover-preview";
-import Link from "next/link";
+import { MotionLink as Link } from "@/components/route-curtain";
 import { useSearchParams } from "next/navigation";
 import { useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";

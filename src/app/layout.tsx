@@ -3,6 +3,8 @@ import localFont from "next/font/local";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
 import { canIndex, siteDescription, siteUrl } from "@/lib/site";
 import "@/styles/portfolio.css";
+import "@/styles/route-curtain.css";
+import { RouteCurtain } from "@/components/route-curtain";
 
 const eudoxus = localFont({
   src: [
@@ -36,14 +38,16 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth" className={eudoxus.variable}>
       <body>
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-        <SiteHeader />
-        <main id="main" tabIndex={-1}>
-          {children}
-        </main>
-        <SiteFooter />
+        <RouteCurtain>
+          <a className="skip-link" href="#main">
+            Skip to content
+          </a>
+          <SiteHeader />
+          <main id="main" tabIndex={-1}>
+            {children}
+          </main>
+          <SiteFooter />
+        </RouteCurtain>
       </body>
     </html>
   );

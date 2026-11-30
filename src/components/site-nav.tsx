@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { MotionLink as Link } from "@/components/route-curtain";
 import { usePathname } from "next/navigation";
 import {
   useEffect,
@@ -209,17 +209,24 @@ export function SiteNav({ brand }: { brand: ReactNode }) {
         </button>
         <div className="masthead-links" id="masthead-links">
           <div className="primary-nav">
-            {sections.map(([id, label]) => (
-              <Anchor
-                href={`${home}#${id}`}
-                key={id}
-                onClick={() => selectSection(id)}
+            {[
+              ["/", "Home"],
+              ["/work", "Work"],
+              ["/about", "About"],
+            ].map(([href, label]) => (
+              <Link
+                key={href}
+                href={href}
                 aria-current={
-                  path === "/" && active === id ? "location" : undefined
+                  path === href ||
+                  (href === "/work" && path.startsWith("/work/"))
+                    ? "page"
+                    : undefined
                 }
+                onClick={() => setMenuOpen(false)}
               >
                 {label}
-              </Anchor>
+              </Link>
             ))}
           </div>
           <Anchor
