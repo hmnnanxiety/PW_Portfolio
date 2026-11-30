@@ -1676,7 +1676,7 @@ html {
 }
 
 .contact-section .contact-action:focus-visible > span:first-child {
-  color: #2563ff;
+  color: #616161;
 } /* Homepage illustrations */
 .home-illustration {
   display: block;
@@ -2204,3 +2204,9 @@ html {
     translate: none;
   }
 }
+
+/* Portfolio previews share the monochrome palette of the surrounding page. */
+:where(header, main, footer) :is(img, video, iframe, canvas, svg) {
+  filter: grayscale(1) !important;
+}
+

@@ -41,20 +41,20 @@
   border-radius: 1.25rem;
   background: var(--folder-paper);
   box-shadow:
-    0 14px 20px -13px #32222e40,
-    0 3px 6px #40343d0d;
+    0 14px 20px -13px #26262640,
+    0 3px 6px #3737370d;
 }
 
 .service-card[data-service="data-science"] {
-  --folder-paper: #efede9;
+  --folder-paper: #ededed;
 }
 
 .service-card[data-service="ui-ux"] {
-  --folder-paper: #eeeaf3;
+  --folder-paper: #ececec;
 }
 
 .service-card[data-service="motion-media"] {
-  --folder-paper: #f6ede5;
+  --folder-paper: #eeeeee;
 }
 
 .service-card::before {
@@ -85,7 +85,7 @@
   inline-size: 22rem;
   aspect-ratio: 1;
   margin: -11rem;
-  background: radial-gradient(circle, rgb(174 150 202 / 17%), transparent 66%);
+  background: radial-gradient(circle, rgb(159 159 159 / 17%), transparent 66%);
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

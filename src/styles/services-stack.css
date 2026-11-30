@@ -15,9 +15,9 @@
   position: absolute;
   width: min(24vw, 19rem);
   aspect-ratio: 1.15;
-  border: 1px solid #b2a5be60;
+  border: 1px solid #aaaaaa60;
   border-radius: 1.25rem;
-  background: #eeeaf377;
+  background: #ececec77;
 }
 
 .services-atmosphere span:first-child {
@@ -30,7 +30,7 @@
   right: 1%;
   bottom: 14px;
   rotate: 9deg;
-  background: #f6ede58f;
+  background: #eeeeee8f;
 }
 
 .service-wipe {

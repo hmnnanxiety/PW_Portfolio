@@ -2,74 +2,52 @@
 
 import { useEffect, useRef } from "react";
 
-const title = "Featured Works";
-const alphabet = "abcdefghijklmnopqrstuvwxyz";
+const title = "selected works!";
+const cipher = "!<>-_[]{}—=+*^?#01";
 
 export function FeaturedMarquee() {
-  const track = useRef<HTMLSpanElement>(null);
-
+  const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    const line = track.current;
-    if (!line) return;
-    const words = Array.from(line.children) as HTMLElement[];
-    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+    const node = heading.current;
+    if (!node) return;
+    const letters = Array.from(node.querySelectorAll("[data-glyph]"));
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
-
+    let locked = false;
     function update() {
       frame = 0;
-      if (!line || !motion.matches) return;
-      const box = line.parentElement!.getBoundingClientRect();
-      if (box.bottom < 0 || box.top > innerHeight) return;
-      const step = words[1].offsetLeft - words[0].offsetLeft;
-      if (!step) return;
-      const distance = (innerHeight - box.top) * 1.22;
-      const offset = distance % step;
-      line.style.transform = `translate3d(${-offset}px,0,0)`;
-      words.forEach((word, index) => {
-        const center = index * step - offset + word.offsetWidth / 2;
-        const position = (center - box.width / 2) / box.width;
-        word.style.transform = `skewX(${Math.max(-5, Math.min(5, position * 6))}deg)`;
-        const label = word.firstElementChild as HTMLElement;
-        const letters = title.split("");
-        if (Math.abs(position) > 0.54) {
-          const tick = Math.floor(distance / 65) + index;
-          const slot = 1 + tick % 6;
-          letters[slot] = alphabet[(tick * 7) % alphabet.length];
-        }
-        const value = letters.join("");
-        if (label.textContent !== value) label.textContent = value;
+      const box = node!.getBoundingClientRect();
+      const y = (box.top + box.height / 2) / innerHeight;
+      if (y >= .9) locked = false;
+      if (y <= .5) locked = true;
+      const count = preference.matches || locked ? title.length : Math.floor(title.length * Math.max(0, (.9-y)/.4));
+      const tick = Math.round(Math.min(.9,y)*200);
+      letters.forEach((letter,index) => {
+        const i = index % title.length;
+        const char = title[i];
+        const value = i < count || char === " " ? char : cipher[Math.abs(tick*(i+3)+i*7)%cipher.length];
+        if (letter.textContent !== value) letter.textContent = value;
       });
     }
-    function schedule() {
-      if (!frame) frame = requestAnimationFrame(update);
-    }
-    const observer = new ResizeObserver(schedule);
-    observer.observe(line);
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    motion.addEventListener("change", schedule);
+    function schedule() { if (!frame) frame = requestAnimationFrame(update); }
     update();
+    window.addEventListener("scroll",schedule,{passive:true});
+    window.addEventListener("resize",schedule);
+    preference.addEventListener("change",schedule);
     return () => {
-      observer.disconnect();
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      motion.removeEventListener("change", schedule);
+      window.removeEventListener("scroll",schedule);
+      window.removeEventListener("resize",schedule);
+      preference.removeEventListener("change",schedule);
     };
   }, []);
-
-  return (
-    <div className="featured-marquee">
-      <h2 id="selected-title">
-        <span className="sr-only">Featured works</span>
-        <span className="featured-marquee-track" ref={track} aria-hidden="true">
-          {[0, 1, 2, 3].map((copy) => (
-            <span className="featured-repeat" key={copy}>
-              <span>{title}</span><b>!</b>
-            </span>
-          ))}
-        </span>
-      </h2>
-    </div>
-  );
+  return <div className="featured-marquee"><h2 ref={heading} id="selected-title" aria-label={title}>
+    <span className="display-track" aria-hidden="true">{[0,1,2].map(group =>
+      <span className="display-group" key={group}>{[0,1,2].map(copy =>
+        <span className="display-word" key={copy}>{Array.from(title,(char,i) =>
+          <span className="display-slot" key={i}><span className="display-metric">{char}</span><span data-glyph="">{char}</span></span>
+        )}</span>
+      )}</span>
+    )}</span>
+  </h2></div>;
 }

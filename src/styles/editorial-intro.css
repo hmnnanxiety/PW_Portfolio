@@ -1,0 +1,183 @@
+.editorial-intro {
+  --intro-red: #ff4d4d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 85vh;
+  padding: 4rem 1.5rem;
+}
+.editorial-intro p {
+  max-width: 840px;
+  margin: 0;
+  font: 500 clamp(1.5rem, 3.5vw, 2.5rem)/1.45 var(--font-body);
+  letter-spacing: -0.02em;
+  text-align: justify;
+  text-align-last: left;
+}
+.intro-pair {
+  display: inline-block;
+  white-space: nowrap;
+}
+.intro-widget {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  color: var(--intro-red);
+  line-height: 1;
+  gap: 2px;
+}
+.intro-widget i {
+  font-style: normal;
+  transition: transform 0.25s;
+}
+.intro-pair:hover i:first-child {
+  transform: translateX(-2px);
+}
+.intro-pair:hover i:last-child {
+  transform: translateX(2px);
+}
+.editorial-intro .intro-widget :is(svg, canvas) {
+  filter: none !important;
+  fill: currentColor;
+}
+.motion .intro-label,
+.data .intro-label {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 4px;
+  line-height: 1.15;
+}
+.motion .intro-label {
+  color: white;
+  background: var(--intro-red);
+}
+.data .intro-label {
+  color: var(--intro-red);
+  border: 1px solid #ff4d4d66;
+  background: #ff4d4d1a;
+  font-weight: 600;
+}
+.graphic .intro-label,
+.ux .intro-label {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+}
+.graphic .intro-label {
+  font-style: italic;
+}
+.ux .intro-label {
+  letter-spacing: 0.02em;
+}
+.dev .intro-label {
+  font-weight: 300;
+}
+.pixel-matrix {
+  display: grid;
+  grid-template-columns: repeat(5, 4px);
+  gap: 1.5px;
+}
+.pixel-matrix b {
+  height: 4px;
+  background: currentColor;
+}
+.data g {
+  transition: transform 0.7s ease-in-out;
+}
+.data line {
+  stroke: currentColor;
+  opacity: 0.35;
+}
+.code-window {
+  width: 2.4em;
+  overflow: hidden;
+  text-align: center;
+  font: 500 0.75em/1.2 monospace;
+}
+.code-window b {
+  display: block;
+  font-weight: inherit;
+}
+.intro-orb {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  background: radial-gradient(
+    circle at 50% 40%,
+    #ff4d4d 9%,
+    white 10% 15%,
+    #ff4d4d 16% 42%,
+    transparent 44%
+  );
+}
+.intro-orb:has(canvas[style*="opacity: 1"]) {
+  background: none;
+}
+.intro-orb canvas {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-intro[data-active="true"] .motion svg {
+    animation: intro-spark 4s ease-in-out infinite;
+  }
+  .editorial-intro[data-active="true"] .motion:hover path {
+    transform-origin: center;
+    animation: intro-spark 1.4s ease-in-out infinite;
+  }
+  .editorial-intro[data-active="true"] .code-window b {
+    animation: intro-code 0.2s ease-out;
+  }
+  @keyframes intro-spark {
+    50% {
+      transform: rotate(45deg) scale(0.84);
+    }
+  }
+  @keyframes intro-code {
+    from {
+      transform: translateY(80%);
+      opacity: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-widget i,
+  .data g {
+    transition: none;
+  }
+  .intro-pair:hover i {
+    transform: none;
+  }
+}
+.editorial-intro [data-intro-word]:not(.intro-widget) {
+  display: inline-block;
+}
+.editorial-intro .intro-widget {
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pixel-matrix b {
+    transition:
+      opacity 140ms,
+      scale 200ms;
+    scale: 0.86;
+  }
+  .graphic:hover .pixel-matrix b {
+    scale: 1.15;
+  }
+  .graphic:hover .pixel-matrix {
+    rotate: -8deg;
+  }
+  .pixel-matrix {
+    transition: rotate 300ms;
+  }
+  .intro-widget i {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: 1.16em;
+  }
+  .intro-pair:hover .intro-widget i:first-child {
+    transform: translateX(-0.14em) rotate(-7deg);
+  }
+  .intro-pair:hover .intro-widget i:last-child {
+    transform: translateX(0.14em) rotate(7deg);
+  }
+}
+

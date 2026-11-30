@@ -2,7 +2,7 @@
 .work-detail {
   width: min(1160px, calc(100% - 2 * clamp(18px, 5vw, 72px)));
   margin-inline: auto;
-  color: #211f25;
+  color: #202020;
   padding-block: clamp(4rem, 8vw, 8rem);
 }
 .archive-heading {
@@ -36,7 +36,7 @@
   text-wrap: balance;
 }
 .archive-heading h1 span {
-  color: #7465ae;
+  color: #6d6d6d;
 }
 .catalog-filters {
   display: flex;
@@ -52,10 +52,10 @@
   justify-content: center;
   min-height: 44px;
   padding: 0.48rem 1rem;
-  border: 1px solid #dbd8df;
+  border: 1px solid #d9d9d9;
   border-radius: 99px;
   background: transparent;
-  color: #514e56;
+  color: #4f4f4f;
   font: inherit;
   font-size: 0.875rem;
   font-weight: 500;
@@ -118,8 +118,8 @@
 }
 .catalog-filters :is([aria-current="page"], [aria-pressed="true"]) {
   color: white;
-  background: #2b2833;
-  border-color: #2b2833;
+  background: #292929;
+  border-color: #292929;
 }
 .catalog-grid,
 .work-media-grid {
@@ -143,8 +143,8 @@ ul.catalog-grid {
   background: var(--surface);
   color: var(--foreground);
   box-shadow:
-    0 14px 20px -13px #32222e40,
-    0 3px 6px #40343d0d;
+    0 14px 20px -13px #26262640,
+    0 3px 6px #3737370d;
 }
 .catalog-cover {
   display: grid;
@@ -206,7 +206,7 @@ ul.catalog-grid {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  background: rgb(36 32 46 / 0.85);
+  background: rgb(34 34 34 / 0.85);
   color: white;
   border-radius: 50px;
   padding: 0.4rem 0.75rem;
@@ -224,7 +224,7 @@ ul.catalog-grid {
   z-index: 3;
   min-height: 44px;
   border: 1px solid #fff9;
-  background: #292530;
+  background: #272727;
 }
 .catalog-player {
   position: absolute;
@@ -233,7 +233,7 @@ ul.catalog-grid {
   height: 100%;
   border: 0;
   z-index: 2;
-  background: #211f25;
+  background: #202020;
 }
 .catalog-cover[data-playing="true"] .catalog-play {
   top: 0.5rem;
@@ -261,7 +261,7 @@ ul.catalog-grid {
   margin: 0;
   font-size: 0.83rem;
   line-height: 1.5;
-  color: #665c76;
+  color: #606060;
   font-weight: 600;
 }
 .catalog-card-info :is(h2, h3) {
@@ -308,7 +308,7 @@ ul.catalog-grid {
 }
 .catalog-empty {
   padding: 2.4rem 1rem;
-  border-block: 1px solid #dedbe2;
+  border-block: 1px solid #dcdcdc;
   text-align: center;
 }
 .catalog-empty p {
@@ -319,7 +319,7 @@ ul.catalog-grid {
 .work-back {
   font: inherit;
   font-weight: 600;
-  color: #594991;
+  color: #525252;
   text-decoration: underline;
   text-underline-offset: 0.22em;
   cursor: pointer;
@@ -351,16 +351,16 @@ ul.catalog-grid {
   max-width: 66ch;
   font-size: clamp(1rem, 1.7vw, 1.25rem);
   line-height: 1.6;
-  color: #514e56;
+  color: #4f4f4f;
 }
 .work-credit {
   margin: 1.2rem 0 0;
   font-size: 0.95rem;
-  color: #554f5b;
+  color: #515151;
 }
 .work-credit strong {
   margin-inline-end: 0.45rem;
-  color: #211f25;
+  color: #202020;
 }
 .work-links {
   display: flex;
@@ -370,7 +370,7 @@ ul.catalog-grid {
 }
 .work-links a {
   padding: 0.62rem 1rem;
-  border: 1px solid #d4d0da;
+  border: 1px solid #d2d2d2;
   border-radius: 2rem;
   color: inherit;
 }
@@ -407,7 +407,7 @@ ul.catalog-grid {
   overflow: hidden;
   border-radius: 1rem;
   border: 0;
-  background: #292331;
+  background: #252525;
   padding: 0;
 }
 .work-media-grid figure > a > img {
@@ -435,7 +435,7 @@ ul.catalog-grid {
   place-items: center;
   color: white;
   padding-inline-start: 0.2em;
-  background: rgb(33 31 37 / 0.84);
+  background: rgb(32 32 32 / 0.84);
   border: 1px solid rgb(255 255 255 / 0.6);
   backdrop-filter: blur(8px);
 }
@@ -451,12 +451,12 @@ ul.catalog-grid {
   font-weight: 600;
 }
 .work-media-grid figcaption a {
-  color: #5a487c;
+  color: #505050;
   text-decoration: underline;
   text-underline-offset: 0.22em;
 }
 .work-notes {
-  border-block: 1px solid #d6d1da;
+  border-block: 1px solid #d3d3d3;
   margin-block-start: 2rem;
 }
 .work-notes summary {
@@ -492,7 +492,7 @@ ul.catalog-grid {
     border-color: var(--accent);
   }
   .catalog-filters :is(button, a):hover {
-    border-color: #81738f;
+    border-color: #787878;
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

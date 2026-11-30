@@ -7,7 +7,7 @@
   pointer-events: none;
 }
 .route-curtain i {
-  background: #19171c;
+  background: #181818;
   transform: scaleX(0);
   transform-origin: right;
   margin-block-end: -1px;

@@ -9,6 +9,16 @@ import { RouteCurtain } from "@/components/route-curtain";
 const eudoxus = localFont({
   src: [
     {
+      path: "../fonts/EudoxusSans-Medium-BF659b6cb1c14cb.ttf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../fonts/EudoxusSans-Light-BF659b6cb2036b5.ttf",
+      weight: "300",
+      style: "normal",
+    },
+    {
       path: "../fonts/EudoxusSans-Regular-BF659b6cb1d4714.ttf",
       weight: "400",
       style: "normal",

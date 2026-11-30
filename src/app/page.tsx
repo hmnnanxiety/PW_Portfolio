@@ -1,11 +1,11 @@
+import { ProjectCatalog } from "@/components/project-catalog";
+import { HomeServices } from "@/components/home-services";
 import Image from "next/image";
 import { MotionLink as Link } from "@/components/route-curtain";
-import { ProjectCatalog } from "@/components/project-catalog";
 import { getPublishedProjects } from "@/lib/projects";
 import { HomeContact } from "@/components/home-sections";
 import { ScrollIntroduction } from "@/components/scroll-introduction";
 import { FeaturedMarquee } from "@/components/featured-marquee";
-import { HomeServices } from "@/components/home-services";
 import "@/styles/home-sections.css";
 import "@/styles/motion-edition.css";
 
@@ -38,7 +38,7 @@ export default function Home() {
             <span>I build for the web.</span>
             <em>I edit for the stage.</em>
           </h1>
-          <div className="edition-stills" aria-hidden="true">
+          {/* <div className="edition-stills" aria-hidden="true">
             {projects
               .filter(
                 (project) =>
@@ -59,13 +59,13 @@ export default function Home() {
                     />
                   ),
               )}
-          </div>
-          <div className="edition-byline">
+          </div> */}
+          {/* <div className="edition-byline">
             <span>Software engineering student at UGM</span>
             <Link href="/work">
               Explore the work <span aria-hidden="true">↗</span>
             </Link>
-          </div>
+          </div> */}
         </div>
       </section>
       <ScrollIntroduction />
@@ -76,8 +76,9 @@ export default function Home() {
         aria-labelledby="selected-title"
       >
         <FeaturedMarquee />
-        <HomeServices projects={published} />
       </section>
+
+      <HomeServices projects={published} />
       <section
         className="shell work-section parallax-catalog"
         id="catalog"
@@ -95,3 +96,6 @@ export default function Home() {
     </>
   );
 }
+
+
+

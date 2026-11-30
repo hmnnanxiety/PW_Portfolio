@@ -7,7 +7,7 @@
   letter-spacing: -0.07em;
 }
 .section-title > span {
-  color: #8e79a1;
+  color: #808080;
 }
 .home-text-link {
   display: inline-flex;
@@ -61,7 +61,7 @@
   place-items: center;
   width: min(240px, 100%);
   aspect-ratio: 1;
-  background: #ede8ef;
+  background: #eaeaea;
   border-radius: 43% 54% 48% 41%;
 }
 .about-print img {

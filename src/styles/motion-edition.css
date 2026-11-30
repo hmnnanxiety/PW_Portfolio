@@ -44,9 +44,9 @@
   isolation: isolate;
   padding: clamp(0.75rem, 1.4vw, 1.15rem);
   border-radius: 1.1rem;
-  background: #292530;
+  background: #272727;
   color: #fff;
-  box-shadow: 0 14px 30px -18px #31243f80;
+  box-shadow: 0 14px 30px -18px #29292980;
 }
 .edition-monitor::before {
   content: "";
@@ -54,7 +54,7 @@
   z-index: -2;
   inset: -8px 10px 15px -8px;
   border-radius: inherit;
-  background: #dcd3ef;
+  background: #d7d7d7;
   transform: rotate(-3deg);
 }
 .edition-monitor::after {
@@ -63,7 +63,7 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: #292530;
+  background: #272727;
 }
 .monitor-bar,
 .monitor-caption {
@@ -74,7 +74,7 @@
 }
 .monitor-bar {
   font: 600 0.75rem/1.4 var(--font-body);
-  color: #e1d8f5;
+  color: #dcdcdc;
   padding-bottom: 0.7rem;
 }
 .monitor-bar span:first-child::before {
@@ -84,7 +84,7 @@
   height: 0.5rem;
   margin-right: 0.55rem;
   border-radius: 50%;
-  background: #c5acee;
+  background: #b6b6b6;
 }
 .edition-monitor .motion-screen {
   aspect-ratio: 16/9;
@@ -161,7 +161,7 @@
   margin: clamp(2rem, 5vw, 4.8rem) 0 1.5rem;
 }
 .edition-intro h1 em {
-  color: #583557;
+  color: #3f3f3f;
 }
 .edition-stills {
   display: flex;
@@ -175,7 +175,7 @@
   aspect-ratio: 1.5;
   object-fit: cover;
   border: 3px solid #fff;
-  box-shadow: 0 2px 6px #30233020;
+  box-shadow: 0 2px 6px #27272720;
 }
 .edition-stills img:first-child {
   rotate: -6deg;
@@ -213,7 +213,7 @@
 }
 .edition-statement em {
   font-family: var(--display-serif);
-  color: #583557;
+  color: #3f3f3f;
 }
 .primary-nav a[aria-current="page"] {
   text-decoration: underline;
@@ -239,7 +239,7 @@
 
 .scroll-intro {
   border-top: 1px solid var(--line);
-  background: #f1edef;
+  background: #eeeeee;
 }
 .scroll-intro-stage {
   display: grid;
@@ -276,32 +276,24 @@
     opacity: 0;
   }
 }
-.featured-marquee h2 {
-  margin: 0;
-  padding-block: clamp(1.5rem, 4vw, 4rem);
-  overflow: clip;
-  font-size: clamp(3.25rem, 11.4vw, 14rem);
-  font-weight: 750;
-  line-height: 1.08;
-  letter-spacing: -.068em;
+.featured-marquee { overflow: hidden; padding-block: clamp(3rem, 8vw, 8rem); }
+.featured-marquee h2 { margin: 0; font: 700 clamp(3rem, 8vw, 8rem)/1.15 var(--font-body); letter-spacing: -.05em; }
+.display-track, .display-group { display: flex; width: max-content; }
+.display-track { animation: display-loop 38s linear infinite; }
+.display-group { min-width: 100vw; justify-content: space-around; }
+.display-word { padding-inline-end: clamp(2rem, 4vw, 4rem); white-space: pre; }
+.display-slot { position: relative; display: inline-block; }
+.display-metric { visibility: hidden; }
+.display-slot [data-glyph] { position: absolute; inset: 0; text-align: center; }
+.display-slot:last-child { color: var(--accent); }
+@keyframes display-loop {
+  from { transform: translate3d(0,0,0); }
+  to { transform: translate3d(calc(-100% / 3),0,0); }
 }
-.featured-marquee-track {
-  display: flex;
-  position: relative;
-  width: max-content;
-  gap: .65em;
-  white-space: nowrap;
-}
-.featured-repeat { display: inline-flex; }
-.featured-repeat > span {
-  display: inline-block;
-  width: 5.95em;
-}
-.featured-repeat b { color: #805378; }
 @media (prefers-reduced-motion: reduce) {
-  .featured-marquee-track { display: none; }
-  .featured-marquee h2 { text-align: center; }
-  .featured-marquee h2 .sr-only { position: static; width: auto; height: auto; clip-path: none; overflow: visible; }
+  .display-track { animation: none; }
+  .display-slot [data-glyph] { display: none; }
+  .display-metric { visibility: visible; }
 }
 @media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -340,5 +332,17 @@
         transform: scale(1.07) translateY(2%);
       }
     }
+  }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .edition-intro h1 > :is(span, em) {
+    animation: headline-rise 780ms var(--ease-brand) backwards;
+  }
+  .edition-intro h1 > em { animation-delay: 140ms; }
+  @keyframes headline-rise {
+    from { clip-path: inset(0 0 100%); transform: translateY(.38em) skewY(2deg); }
+    to { clip-path: inset(-.15em); transform: translateY(0) skewY(0); }
   }
 }

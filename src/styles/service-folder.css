@@ -1,6 +1,6 @@
 .service-folder {
   --folder-peek: 1.4rem;
-  --folder-front: color-mix(in srgb, var(--folder-paper) 84%, #8e79a1);
+  --folder-front: color-mix(in srgb, var(--folder-paper) 84%, #808080);
   display: grid;
   grid-template-areas: "insert" "lip";
   isolation: isolate;
@@ -16,7 +16,7 @@
   border: 1px solid var(--line);
   border-bottom: 0;
   border-radius: 12px 12px 0 0;
-  background: color-mix(in srgb, var(--folder-paper) 80%, #aaa4b2);
+  background: color-mix(in srgb, var(--folder-paper) 80%, #a6a6a6);
 }
 
 .folder-insert {
@@ -52,7 +52,7 @@
 }
 
 .folder-lip:hover {
-  background: color-mix(in srgb, var(--folder-front) 85%, #8e79a1);
+  background: color-mix(in srgb, var(--folder-front) 85%, #808080);
 }
 
 .folder-toggle {

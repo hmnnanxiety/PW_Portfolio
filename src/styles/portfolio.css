@@ -1,13 +1,13 @@
 :root {
   color-scheme: light;
-  --background: #faf9f6;
-  --foreground: #211f25;
+  --background: #f9f9f9;
+  --foreground: #202020;
   --surface: #fff;
-  --muted: #626064;
-  --line: #dedbd6;
-  --accent: #6555ac;
-  --link: #544495;
-  --focus: #6454bd;
+  --muted: #616161;
+  --line: #dbdbdb;
+  --accent: #5f5f5f;
+  --link: #4d4d4d;
+  --focus: #5f5f5f;
   --font-body: var(--font-eudoxus), Arial, sans-serif;
   --display-serif: Georgia, "Times New Roman", serif;
 }
@@ -51,8 +51,8 @@ img {
   outline-offset: 4px;
 }
 ::selection {
-  background: #ded6ff;
-  color: #251b3c;
+  background: #dbdbdb;
+  color: #202020;
 }
 .sr-only,
 .skip-link:not(:focus) {
@@ -81,7 +81,7 @@ img {
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  color: #222125;
+  color: #222222;
   text-decoration: none;
   font-weight: 800;
   font-size: 1.58rem;
@@ -89,7 +89,7 @@ img {
   line-height: 1;
 }
 .brand-dot {
-  color: #8170b1;
+  color: #787878;
 }
 .brand-bloom {
   width: 25px;
@@ -126,18 +126,18 @@ img {
   padding: 0 21px;
 }
 .ink-button {
-  border: 1px solid #302d35;
+  border: 1px solid #2e2e2e;
   color: white;
-  background: #2d2932;
+  background: #2b2b2b;
 }
 .ink-button span {
   font-size: 1.12em;
 }
 .ink-button:hover {
-  background: #443b4c;
+  background: #3e3e3e;
 }
 .quiet-button:hover {
-  background: #eeebe8;
+  background: #ebebeb;
 }
 .portfolio-hero {
   position: relative;
@@ -152,8 +152,8 @@ img {
   z-index: -1;
   inset: 26% 0 -3%;
   background:
-    radial-gradient(ellipse 34% 45% at 29% 69%, #eee8fa8a, transparent),
-    radial-gradient(ellipse 32% 48% at 70% 69%, #f9e4d794, transparent);
+    radial-gradient(ellipse 34% 45% at 29% 69%, #ebebeb8a, transparent),
+    radial-gradient(ellipse 32% 48% at 70% 69%, #e8e8e894, transparent);
   pointer-events: none;
 }
 .intro-copy {
@@ -166,13 +166,13 @@ img {
   gap: 9px;
   font-size: 0.88rem;
   font-weight: 600;
-  color: #514d52;
+  color: #4e4e4e;
 }
 .intro-avatar {
   width: 29px;
   height: 29px;
   border-radius: 50%;
-  background: #e9e3ea;
+  background: #e5e5e5;
   overflow: hidden;
 }
 .intro-avatar img {
@@ -194,7 +194,7 @@ img {
 .intro-copy h1 em,
 .personal-copy h1 em,
 .contact-sheet h1 em {
-  color: #66577c;
+  color: #5d5d5d;
   font-family: var(--display-serif);
   font-weight: 400;
   letter-spacing: -0.065em;
@@ -219,7 +219,7 @@ img {
   display: block;
   width: 20px;
   height: 24px;
-  background: #7353b6;
+  background: #616161;
   clip-path: polygon(0 0, 100% 53%, 54% 61%, 33% 100%);
 }
 .designer-pointer span {
@@ -227,12 +227,12 @@ img {
   margin: -2px 0 0 17px;
   padding: 2px 10px 3px;
   color: white;
-  background: #7353b6;
+  background: #616161;
   font-size: 0.73rem;
   font-weight: 700;
   border: 1px solid #ffffffa6;
   border-radius: 3px 12px 12px 12px;
-  box-shadow: 0 2px 5px #33224928;
+  box-shadow: 0 2px 5px #28282828;
 }
 .work-section {
   padding-block: 46px 78px;
@@ -257,7 +257,7 @@ img {
   letter-spacing: -0.07em;
 }
 .work-title h2 span {
-  color: #8e79a1;
+  color: #808080;
 }
 .work-title > a,
 .footer-inner nav a {
@@ -277,7 +277,7 @@ img {
   margin-top: 9px;
 }
 .endnote {
-  background: #efede9;
+  background: #ededed;
 }
 .footer-inner {
   min-height: 90px;
@@ -319,7 +319,7 @@ img {
 }
 .portrait-tile {
   border-radius: 42% 48% 35% 45%;
-  background: #e8e1ee;
+  background: #e3e3e3;
 }
 .portrait-tile img {
   width: 100%;

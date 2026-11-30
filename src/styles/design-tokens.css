@@ -1,12 +1,12 @@
 :root {
   /* Approved brand primitives. */
   --ink: #1a1a1a;
-  --blue: #2563ff;
-  --yellow: #ffc629;
-  --orange: #ff7a00;
-  --canvas: #faf9f6;
+  --blue: #262626;
+  --yellow: #c7c7c7;
+  --orange: #8d8d8d;
+  --canvas: #f9f9f9;
   --paper: #ffffff;
-  --link-on-scene: #1d4ed8;
+  --link-on-scene: #4e4e4e;
   --radius-sm: 12px;
   --radius-md: 20px;
   --radius-lg: 32px;
@@ -36,10 +36,10 @@
   --background: var(--canvas);
   --foreground: var(--ink);
   --surface: var(--paper);
-  --surface-muted: #eeede9;
-  --muted: #595751;
-  --line: #d5d2ca;
-  --control-line: #77736b;
+  --surface-muted: #ededed;
+  --muted: #575757;
+  --line: #d2d2d2;
+  --control-line: #737373;
   --accent: var(--blue);
   --accent-hover: var(--ink);
   --on-accent: var(--paper);
