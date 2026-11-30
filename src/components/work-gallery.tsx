@@ -49,7 +49,8 @@ export function ClipPlayer({
         alt=""
         width={480}
         height={360}
-        unoptimized
+        sizes="(max-width: 760px) 90vw, 560px"
+        unoptimized={!poster || poster.startsWith("/portfolio-media/")}
       />
       <span className="film-play" aria-hidden="true">
         ▶

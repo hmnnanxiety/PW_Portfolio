@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { coverPreview } from "@/lib/cover-preview";
 import Link from "next/link";
 import { ServiceFolder } from "@/components/service-folder";
 import { ServicesStack } from "@/components/services-stack";
@@ -105,7 +106,7 @@ function ServiceCard({ id, title, projects }: ServiceCardProps) {
                     <li key={slug} data-service-reveal>
                       <Link href={`/work/${slug}`}>
                         <Image
-                          src={cover.src}
+                          src={coverPreview(cover.src)}
                           width={cover.width}
                           height={cover.height}
                           alt=""

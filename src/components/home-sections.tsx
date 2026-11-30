@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { coverPreview } from "@/lib/cover-preview";
 import Link from "next/link";
 import { profile } from "@/content/profile";
 import { ClipPlayer } from "@/components/work-gallery";
@@ -17,26 +18,17 @@ export function MotionSpotlight({ projects }: { projects: Project[] }) {
   const label =
     clip.caption || (clip.kind === "video" ? clip.title : project.title);
   return (
-    <section className="shell motion-feature" aria-labelledby="motion-title">
-      <div className="motion-feature-copy">
-        <h2 className="section-title" id="motion-title">
-          In motion<span>.</span>
-        </h2>
-        <h3>{project.title}</h3>
-        <p>{label}</p>
-        <Link
-          className="home-text-link"
-          href={`/work/${project.slug}#work-media-title`}
-        >
-          Explore the project gallery
-        </Link>
+    <section className="edition-monitor" aria-labelledby="motion-title">
+      <div className="monitor-bar">
+        <span>Event film</span>
+        <span>{project.year}</span>
       </div>
       <div className="motion-screen">
         {clip.kind === "youtube" ? (
           <ClipPlayer
             id={youtubeVideoId(clip.url)!}
             title={label}
-            poster={project.cover?.src}
+            poster={project.cover ? coverPreview(project.cover.src) : undefined}
           />
         ) : (
           <video
@@ -52,6 +44,12 @@ export function MotionSpotlight({ projects }: { projects: Project[] }) {
             )}
           </video>
         )}
+      </div>
+      <div className="monitor-caption">
+        <h2 id="motion-title">{project.title}</h2>
+        <Link href={`/work/${project.slug}#work-media-title`}>
+          Film gallery <span aria-hidden="true">↗</span>
+        </Link>
       </div>
     </section>
   );

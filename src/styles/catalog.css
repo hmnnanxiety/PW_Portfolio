@@ -6,7 +6,25 @@
   padding-block: clamp(4rem, 8vw, 8rem);
 }
 .archive-heading {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
   margin-bottom: clamp(1.75rem, 3vw, 2.75rem);
+}
+.archive-frames {
+  display: flex;
+  gap: 0.3rem;
+}
+.archive-frames img {
+  width: clamp(40px, 5vw, 88px);
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 0.35rem;
 }
 .archive-heading h1,
 .work-detail-heading h1 {
@@ -52,6 +70,42 @@
   font-size: 0.76em;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
+}
+.filter-window {
+  display: inline-block;
+  overflow: clip;
+  line-height: 1.45;
+}
+.filter-window > span {
+  display: block;
+  position: relative;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .filter-window > span {
+    transition: transform 220ms ease-out;
+  }
+  .filter-window > span::after {
+    content: attr(data-label) / "";
+    position: absolute;
+    inset: 100% auto auto 0;
+    white-space: nowrap;
+  }
+  .catalog-filters :is(button, a):hover .filter-window > span {
+    transform: translateY(-100%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .work-detail-cover {
+    animation: project-uncover 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes project-uncover {
+    from {
+      clip-path: inset(0 0 12% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
 }
 .catalog-more {
   display: flex;
@@ -162,6 +216,28 @@ ul.catalog-grid {
 }
 .catalog-clip-count > span {
   font-size: 0.62rem;
+}
+.catalog-cover:has(.catalog-play) {
+  isolation: auto;
+}
+.catalog-play {
+  z-index: 3;
+  min-height: 44px;
+  border: 1px solid #fff9;
+  background: #292530;
+}
+.catalog-player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  z-index: 2;
+  background: #211f25;
+}
+.catalog-cover[data-playing="true"] .catalog-play {
+  top: 0.5rem;
+  bottom: auto;
 }
 .catalog-card-info {
   display: flex;

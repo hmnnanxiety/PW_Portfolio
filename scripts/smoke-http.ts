@@ -17,8 +17,8 @@ async function main() {
       home.indexOf('id="service-motion-media"'),
   );
   assert.ok(
-    home.indexOf('id="service-motion-media"') <
-      home.indexOf('id="selected-work"'),
+    home.indexOf('id="selected-work"') >= 0 &&
+      home.indexOf('id="selected-work"') < home.indexOf('id="services"'),
   );
   for (const path of ["/about", "/contact", "/work", "/dev"]) {
     assert.equal(

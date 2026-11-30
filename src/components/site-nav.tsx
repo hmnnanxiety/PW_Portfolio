@@ -12,8 +12,8 @@ import {
 import "@/styles/site-nav.css";
 
 const sections = [
-  ["services", "Services"],
   ["selected-work", "Work"],
+  ["services", "Services"],
   ["about", "About"],
 ] as const;
 const destinations = [...sections, ["contact", "Contact"]] as const;

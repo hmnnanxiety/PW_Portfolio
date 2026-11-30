@@ -29,6 +29,7 @@ function db() {
     PRAGMA journal_mode=WAL;
     CREATE TABLE IF NOT EXISTS projects (slug TEXT PRIMARY KEY, data TEXT NOT NULL, revision INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS images (name TEXT PRIMARY KEY, bytes BLOB NOT NULL);
+    CREATE TABLE IF NOT EXISTS image_previews (name TEXT PRIMARY KEY, bytes BLOB NOT NULL);
     CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, expires INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS login_window (id INTEGER PRIMARY KEY, started INTEGER NOT NULL, attempts INTEGER NOT NULL);
   `);
@@ -165,6 +166,23 @@ export function getImage(name: string, owner: boolean) {
     return null;
   return db().prepare("SELECT bytes FROM images WHERE name=?").get(name)
     ?.bytes as Uint8Array | undefined;
+}
+
+// The route checks visibility on the original before requesting a derivative.
+export async function coverThumbnail(name: string, original: Uint8Array) {
+  const cached = db()
+    .prepare("SELECT bytes FROM image_previews WHERE name=?")
+    .get(name);
+  if (cached) return cached.bytes as Uint8Array;
+  const { default: sharp } = await import("sharp");
+  const bytes = await sharp(original)
+    .resize({ width: 960, withoutEnlargement: true })
+    .webp({ quality: 78 })
+    .toBuffer();
+  db()
+    .prepare("INSERT OR IGNORE INTO image_previews VALUES (?,?)")
+    .run(name, bytes);
+  return bytes;
 }
 
 function referencesImage(project: Project, src: string) {

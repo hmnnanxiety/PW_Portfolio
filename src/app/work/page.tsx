@@ -1,4 +1,6 @@
 import { ProjectCatalog } from "@/components/project-catalog";
+import Image from "next/image";
+import { coverPreview } from "@/lib/cover-preview";
 import { getPublishedProjects } from "@/lib/projects";
 import { parseWorkFilter } from "@/lib/project-repository";
 import { pageMetadata } from "@/lib/metadata";
@@ -27,6 +29,25 @@ export default async function WorkPage({ searchParams }: Props) {
         <h1>
           Work<span>.</span>
         </h1>
+        <div className="archive-frames" aria-hidden="true">
+          {projects
+            .filter((item) => item.cover)
+            .slice(0, 3)
+            .map(
+              ({ slug, cover }) =>
+                cover && (
+                  <Image
+                    key={slug}
+                    src={coverPreview(cover.src)}
+                    width={88}
+                    height={64}
+                    sizes="88px"
+                    alt=""
+                    unoptimized={cover.src.startsWith("/portfolio-media/")}
+                  />
+                ),
+            )}
+        </div>
       </header>
       {invalid && (
         <p role="status">That category is unavailable. Showing all work.</p>

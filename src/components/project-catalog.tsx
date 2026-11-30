@@ -1,12 +1,15 @@
 "use client";
 
 import Image from "next/image";
+import { coverPreview } from "@/lib/cover-preview";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { catalogFilters, catalogGroups, filters } from "@/content/taxonomy";
-import { filterProjects } from "@/lib/project-repository";
+import { filterProjects, parseWorkFilter } from "@/lib/project-repository";
 import type { Project } from "@/lib/project-schema";
+import { youtubeVideoId } from "@/lib/youtube";
 import "@/styles/catalog.css";
 
 const featuredPageSize = 4;
@@ -21,6 +24,8 @@ export function CatalogCard({
   heading?: "h2" | "h3";
 }) {
   const Heading = heading;
+  const [playing, setPlaying] = useState(false);
+  const clip = project.gallery.find((item) => item.kind !== "image");
   const groups = catalogGroups.filter((group) =>
     project.categories.some((id) => group.categories.includes(id)),
   );
@@ -43,10 +48,10 @@ export function CatalogCard({
   const cover = project.cover;
   return (
     <article className="catalog-card">
-      <div className="catalog-cover">
+      <div className="catalog-cover" data-playing={playing}>
         {cover ? (
           <Image
-            src={cover.src}
+            src={coverPreview(cover.src)}
             alt={cover.alt}
             width={cover.width}
             height={cover.height}
@@ -65,11 +70,49 @@ export function CatalogCard({
             ))}
           </ul>
         )}
-        {clips > 0 && (
-          <span className="catalog-clip-count">
-            <span aria-hidden="true">▶</span>
-            {clips} {clips === 1 ? "clip" : "clips"}
-          </span>
+        {clip && !preview ? (
+          <>
+            <button
+              type="button"
+              className="catalog-clip-count catalog-play"
+              aria-expanded={playing}
+              aria-label={`${playing ? "Close" : "Play"} preview: ${clip.caption ?? project.title}`}
+              onClick={() => setPlaying(!playing)}
+            >
+              {playing ? "Close preview" : "▶ Preview"}
+            </button>
+            {playing &&
+              (clip.kind === "youtube" ? (
+                <iframe
+                  className="catalog-player"
+                  title={clip.caption ?? project.title}
+                  src={`https://www.youtube-nocookie.com/embed/${youtubeVideoId(clip.url)}?autoplay=1&mute=1`}
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                />
+              ) : (
+                <video
+                  className="catalog-player"
+                  controls
+                  autoPlay
+                  muted
+                  playsInline
+                  aria-label={clip.title}
+                  src={clip.src}
+                >
+                  {clip.captionsSrc && (
+                    <track kind="captions" src={clip.captionsSrc} default />
+                  )}
+                </video>
+              ))}
+          </>
+        ) : (
+          clips > 0 && (
+            <span className="catalog-clip-count">
+              <span aria-hidden="true">▶</span>
+              {clips} {clips === 1 ? "clip" : "clips"}
+            </span>
+          )
         )}
       </div>
       <div className="catalog-card-info">
@@ -119,11 +162,13 @@ export function ProjectCatalog({
   compact?: boolean;
   initialFilter?: string;
 }) {
-  const [localFilter, setLocalFilter] = useState("all");
+  const search = useSearchParams();
   const [limit, setLimit] = useState(featuredPageSize);
   const grid = useRef<HTMLUListElement>(null);
   const catalogId = useId();
-  const active = compact ? localFilter : initialFilter;
+  const active = compact
+    ? parseWorkFilter(search.get("category") ?? undefined).filter.id
+    : initialFilter;
   const filtered = filterProjects(projects, active);
   const selected =
     filters.find((group) => group.id === active) ?? catalogFilters[0];
@@ -136,7 +181,10 @@ export function ProjectCatalog({
     ? catalogFilters
     : [...catalogFilters, selected];
   function selectFilter(id: string) {
-    setLocalFilter(id);
+    const url = new URL(window.location.href);
+    if (id === "all") url.searchParams.delete("category");
+    else url.searchParams.set("category", id);
+    window.history.replaceState(null, "", url);
     setLimit(featuredPageSize);
   }
 
@@ -157,7 +205,9 @@ export function ProjectCatalog({
           const countId = `${catalogId}-${filter.id}`;
           const label = (
             <>
-              {filter.label}
+              <span className="filter-window">
+                <span data-label={filter.label}>{filter.label}</span>
+              </span>
               <span className="catalog-filter-count" id={countId}>
                 {count}
                 <span className="sr-only">

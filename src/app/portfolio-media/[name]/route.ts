@@ -1,15 +1,18 @@
 import { isOwner } from "@/lib/editor-session";
-import { getImage } from "@/lib/editor-store";
+import { coverThumbnail, getImage } from "@/lib/editor-store";
 
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ name: string }> },
 ) {
-  const image = getImage((await params).name, await isOwner());
+  const { name } = await params;
+  const image = getImage(name, await isOwner());
   if (!image) return new Response(null, { status: 404 });
-  return new Response(new Uint8Array(image), {
+  const preview = new URL(request.url).searchParams.get("preview") === "1";
+  const bytes = preview ? await coverThumbnail(name, image) : image;
+  return new Response(new Uint8Array(bytes), {
     headers: {
-      "Content-Type": "image/png",
+      "Content-Type": preview ? "image/webp" : "image/png",
       "X-Content-Type-Options": "nosniff",
       "Cache-Control": "private, no-store",
     },
