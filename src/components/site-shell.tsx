@@ -1,42 +1,21 @@
-import Link from "next/link";
+import { MotionLink as Link } from "@/components/route-curtain";
 import { SiteNav } from "@/components/site-nav";
-import { isPreview } from "@/lib/site";
 
-export function SiteHeader() {
+export function Brand({ footer = false }: { footer?: boolean }) {
   return (
-    <>
-      {isPreview && (
-        <div className="preview-banner">
-          Brand layer preview · Draft content and layout fixtures · Not for
-          publication
-        </div>
-      )}
-      <header className="site-header page-container">
-        <Link href="/" className="wordmark" aria-label="dimeees — home">
-          dimeees
-        </Link>
-        <SiteNav />
-      </header>
-    </>
+    <Link className="brand-signature" href="/" aria-label="dimeees, home">
+      <span className="brand-bloom" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <i />
+      </span>
+      dimeees<span className="brand-dot">.</span>
+      {footer && <span className="sr-only"> Portfolio</span>}
+    </Link>
   );
 }
-export function SiteFooter() {
-  return (
-    <footer className="site-footer page-container">
-      <div className="footer-grid">
-        <div>
-          <Link href="/" className="wordmark">
-            dimeees.
-          </Link>
-          <p className="mt-3 text-sm text-muted">© 2026</p>
-        </div>
-        <div className="footer-signature">
-          <p>Yogyakarta, Indonesia</p>
-          <p className="mt-2 text-sm text-muted">
-            built with questionable decisions.
-          </p>
-        </div>
-      </div>
-    </footer>
-  );
+
+export function SiteHeader() {
+  return <SiteNav brand={<Brand />} />;
 }

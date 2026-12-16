@@ -1,0 +1,38 @@
+/* Hero reel: compact headline + CTA, then the 21:9 Remotion Player stage. */
+
+.portfolio-hero.edition-hero.has-reel {
+  min-height: 0;
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+}
+
+.edition-hero.has-reel .edition-intro h1 {
+  font-size: clamp(2.3rem, 5.6vw, 5.4rem);
+  margin: clamp(1rem, 2vw, 1.6rem) 0 1.25rem;
+}
+
+.edition-hero.has-reel .edition-cta {
+  display: flex;
+  justify-content: center;
+  margin-bottom: clamp(1.5rem, 3.5vw, 2.75rem);
+}
+
+.hero-reel {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+  border-radius: clamp(14px, 1.6vw, 24px);
+  background: #0b0b0c;
+  box-shadow:
+    0 30px 60px -34px #0b0b0c99,
+    0 4px 12px #0b0b0c1f;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* The page grayscales media inside main; keep the coral accent intact. */
+.hero-reel :is(img, video, iframe, canvas, svg) {
+  filter: none !important;
+}

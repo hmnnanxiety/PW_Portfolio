@@ -11,5 +11,7 @@ export default defineConfig([
     "next-env.d.ts",
     "assets-source/**",
     "artifacts/**",
+    // Generated third-party WASM glue shipped with the Draco decoder.
+    "public/models/draco/draco_wasm_wrapper.js",
   ]),
 ]);

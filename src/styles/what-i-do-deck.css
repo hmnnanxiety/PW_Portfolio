@@ -1,0 +1,112 @@
+.what-deck {
+  position: relative;
+  background: var(--plane-mid);
+  color: var(--infrared-stop-5);
+  padding: var(--section-space) clamp(20px, 5vw, 80px) 0;
+  font-family: var(--font-sans);
+}
+.what-deck header,
+.capability-stage {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+.what-deck header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+.what-deck h2 {
+  margin: 0;
+  font-size: clamp(36px, 4vw, 48px);
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+.what-deck header p {
+  max-width: 44ch;
+  color: rgb(255 244 220 / 0.84);
+  margin: 0;
+}
+
+.capability-stage {
+  text-align: center;
+  position: relative;
+}
+.folder-anchor {
+  width: fit-content;
+  margin: auto;
+  line-height: 0;
+}
+.cap-folder {
+  text-align: left;
+  line-height: 1.35;
+  --folder-focus: var(--infrared-stop-4) !important;
+}
+.cap-folder [aria-expanded]:focus-visible {
+  outline: 2px solid var(--infrared-stop-4);
+  outline-offset: 10px;
+  border-radius: 24px;
+}
+.cap-folder [data-folder-item] {
+  container-type: inline-size;
+}
+.cap-paper {
+  height: 100%;
+  width: 100%;
+  padding: 6cqw;
+  display: flex;
+  flex-direction: column;
+  background: var(--what-card-1);
+  color: var(--ink-primary);
+}
+[data-folder-item="1"] .cap-paper {
+  background: var(--what-card-2);
+}
+[data-folder-item="2"] .cap-paper {
+  background: var(--what-card-3);
+}
+[data-folder-item="3"] .cap-paper {
+  background: var(--what-card-4);
+}
+.what-index {
+  font-size: 6cqw;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.cap-paper svg {
+  width: 23cqw;
+  height: 23cqw;
+  flex: none;
+  align-self: center;
+  margin: -3cqw auto 4cqw;
+}
+.cap-paper h3 {
+  margin: 0;
+  font-size: 8.3cqw;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+.cap-paper p {
+  font-size: 5.85cqw;
+  line-height: 1.3;
+  margin: 3cqw 0;
+}
+.cap-paper ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6cqw;
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0;
+}
+.cap-paper li {
+  font-size: 4.65cqw;
+  padding: 1cqw 2.5cqw;
+  border: 1px solid #14141347;
+  border-radius: 999px;
+}
+.cap-folder:not([data-open]) .cap-emblem * {
+  animation-play-state: paused !important;
+}

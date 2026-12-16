@@ -1,0 +1,47 @@
+.cap-emblem .fast,.cap-emblem .echo,.cap-emblem .corner { opacity: 0; }
+.cap-emblem .syntax { opacity: .28; }
+.cap-emblem .selection { opacity: .14; }
+.cap-emblem .playhead { offset-distance: 50%; offset-anchor: 0 0; }
+.cap-emblem :is(.slash,.ping,.data-node,.corner,.sidebar,.content-block) { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion:no-preference) {
+  .cap-emblem :is(.bracket,.slash,.handle,.sidebar,.content-block,.corner) {
+    transition: transform 320ms cubic-bezier(.22,1.35,.36,1), opacity 220ms;
+  }
+  .cap-emblem :is(.curve,.syntax) { transition: opacity 240ms; }
+  .cap-emblem .cursor { animation: terminal-blink 1.3s steps(1,end) infinite; }
+  .cap-emblem .terminal-dot { animation: terminal-breathe 2.4s ease-in-out infinite alternate; }
+  .cap-folder[data-open] [data-folder-item]:is(:hover,:focus-visible) .left { transform: translateX(-5px); }
+  .cap-folder[data-open] [data-folder-item]:is(:hover,:focus-visible) .right { transform: translateX(5px); }
+  .cap-folder[data-open] [data-folder-item]:is(:hover,:focus-visible) .slash { transform: rotate(-8deg); }
+  .cap-folder[data-open] [data-folder-item]:is(:hover,:focus-visible) .syntax { opacity: 1; }
+  .cap-folder[data-open] [data-folder-item]:is(:hover,:focus-visible) .second { transition-delay: 100ms; }
+  .cap-emblem .arm { animation: tangent-rock 2.4s ease-in-out infinite alternate; }
+  .cap-emblem .playhead { animation: graph-travel 2.5s ease-in-out alternate infinite; }
+  .cap-emblem .fast .playhead { animation-duration: 1s; animation-timing-function: cubic-bezier(.16,.8,.35,1); }
+  .cap-emblem .fast circle { animation: terminal-breathe .5s ease-in-out alternate infinite; }
+  .cap-folder[data-open] [data-folder-item]:is(:hover,:focus-visible) .slow { opacity: 0; }
+  .cap-folder[data-open] [data-folder-item]:is(:hover,:focus-visible) .fast { opacity: 1; }
+  .cap-folder[data-open] [data-folder-item]:is(:hover,:focus-visible) .handle { transform: rotate(8deg); }
+  .cap-folder[data-open] [data-folder-item]:is(:hover,:focus-visible) .handle.first { transform: rotate(-80deg); }
+  .cap-emblem .ping { animation: telemetry-ping 2.6s ease-out infinite; }
+  .cap-emblem .echo { animation: none; }
+  .cap-folder[data-open] [data-folder-item]:is(:hover,:focus-visible) .echo { animation: telemetry-ping 1.5s .45s ease-out infinite; }
+  .cap-folder[data-open] [data-folder-item]:is(:hover,:focus-visible) .ping { animation-duration: 1.5s; }
+  .cap-folder[data-open] [data-folder-item]:is(:hover,:focus-visible) .trend { stroke-dasharray: 1; animation: trend-draw 450ms ease-out both; }
+  .cap-folder[data-open] [data-folder-item]:is(:hover,:focus-visible) .data-node { animation: node-pop 300ms ease-out backwards; }
+  .cap-emblem .selection { animation: layout-select 3s ease-in-out alternate infinite; }
+  .cap-folder[data-open] [data-folder-item]:is(:hover,:focus-visible) .selection { opacity: 0; }
+  .cap-folder[data-open] [data-folder-item]:is(:hover,:focus-visible) .sidebar { transform: scaleX(.75) translateX(-2px); }
+  .cap-folder[data-open] [data-folder-item]:is(:hover,:focus-visible) .content-block { transform: translateX(-1px) scaleX(1.13); }
+  .cap-emblem .corner { transform: scale(.4); }
+  .cap-folder[data-open] [data-folder-item]:is(:hover,:focus-visible) .corner { transform: scale(1); opacity: 1; }
+  .what-deck:not([data-emblems-running]) .cap-emblem * { animation-play-state: paused !important; }
+}
+@keyframes terminal-blink { 55% { opacity: 0; } }
+@keyframes terminal-breathe { to { opacity: .45; } }
+@keyframes graph-travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes tangent-rock { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes telemetry-ping { from { transform: scale(.65); opacity: .55; } to { transform: scale(2.4); opacity: 0; } }
+@keyframes trend-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes node-pop { from { transform: scale(.1); } to { transform: scale(1); } }
+@keyframes layout-select { 0%,20% { transform: translateX(0); } 80%,100% { transform: translateX(20px) scaleX(1.3); } }

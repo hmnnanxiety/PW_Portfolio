@@ -1,0 +1,97 @@
+.viewport-edge-blur {
+  position: fixed;
+  inset-inline: 0;
+  z-index: 50;
+  display: grid;
+  pointer-events: none;
+  user-select: none;
+  transform: translateZ(0);
+}
+
+.viewport-edge-blur[data-edge="top"] {
+  --edge-direction: to bottom;
+  top: 0;
+  height: 7rem;
+}
+
+.viewport-edge-blur[data-edge="bottom"] {
+  z-index: 49;
+  --edge-direction: to top;
+  bottom: 0;
+  height: 3.5rem;
+}
+
+.viewport-edge-blur::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    var(--edge-direction),
+    color-mix(in srgb, var(--background) 80%, transparent),
+    transparent 85%
+  );
+}
+
+.viewport-edge-blur[data-edge="top"]::after { background: linear-gradient(to bottom, var(--edge-feather), color-mix(in srgb,var(--edge-feather) 85%,transparent) 42%, transparent); }
+
+.viewport-edge-blur__layer {
+  position: absolute;
+  inset: 0;
+  -webkit-backdrop-filter: blur(var(--blur));
+  backdrop-filter: blur(var(--blur));
+  -webkit-mask-image: linear-gradient(
+    var(--edge-direction),
+    black var(--hold),
+    transparent var(--end)
+  );
+  mask-image: linear-gradient(
+    var(--edge-direction),
+    black var(--hold),
+    transparent var(--end)
+  );
+}
+
+.viewport-edge-blur__layer:nth-child(1) {
+  --blur: 1px;
+  --hold: 65%;
+  --end: 100%;
+}
+.viewport-edge-blur__layer:nth-child(2) {
+  --blur: 2px;
+  --hold: 49%;
+  --end: 85%;
+}
+.viewport-edge-blur__layer:nth-child(3) {
+  --blur: 4px;
+  --hold: 33%;
+  --end: 69%;
+}
+.viewport-edge-blur__layer:nth-child(4) {
+  --blur: 8px;
+  --hold: 17%;
+  --end: 53%;
+}
+.viewport-edge-blur__layer:nth-child(5) {
+  --blur: 12px;
+  --hold: 0%;
+  --end: 37%;
+}
+
+@media (min-width: 640px) {
+
+  .viewport-edge-blur[data-edge="bottom"] {
+    height: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport-edge-blur__layer {
+    display: none;
+  }
+}
+
+@media print {
+  .viewport-edge-blur {
+    display: none;
+  }
+}

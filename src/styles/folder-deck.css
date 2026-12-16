@@ -1,0 +1,189 @@
+.folder-section {
+  max-width: 56rem;
+  margin: auto;
+  padding: 5rem 1.5rem 0;
+  font-family: var(--font-body);
+}
+.folder-section header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+.folder-section h2 {
+  font-size: var(--text-section);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  word-spacing: 0.04em;
+}
+.folder-section header > p {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.folder-deck {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.folder-deck > li {
+  position: relative;
+  padding-top: 2rem;
+  --i: 0;
+  --tab: 1rem;
+  --surface-folder: #fafafa;
+  --back: #e1e1e1;
+  --edge: #cdcdcd;
+  --pill: #e8e8e8;
+  color: #171717;
+  z-index: calc(10 + 10 * var(--i));
+}
+.folder-deck > li:nth-child(2) {
+  --i: 1;
+  --tab: 24%;
+  --surface-folder: #121213;
+  --back: #292929;
+  --edge: #444;
+  --pill: #303030;
+  color: #fafafa;
+}
+.folder-deck > li:nth-child(3) {
+  --i: 2;
+  --tab: 48%;
+  --surface-folder: #ececee;
+  --back: #d6d6d7;
+  --edge: #c5c5c5;
+  --pill: #fafafa;
+}
+.folder-deck > li:nth-child(4) {
+  --i: 3;
+  --tab: 70%;
+  --surface-folder: #242427;
+  --back: #39393b;
+  --edge: #535355;
+  --pill: #414143;
+  color: #fafafa;
+}
+.deck-folder {
+  position: relative;
+  isolation: isolate;
+  padding-top: clamp(6rem, 12vw, 8.25rem);
+  border-radius: 1.5rem;
+  background: var(--back);
+  border: 1px solid var(--edge);
+  transform-origin: center top;
+}
+.deck-tab {
+  position: absolute;
+  bottom: 100%;
+  left: var(--tab);
+  padding: 0.55rem 0.9rem;
+  background: var(--back);
+  border: 1px solid var(--edge);
+  border-bottom: 0;
+  border-radius: 0.75rem 0.75rem 0 0;
+  font: 500 11px/1.2 var(--font-body);
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+.deck-files {
+  position: absolute;
+  inset: 1.2rem 0 auto;
+  display: flex;
+  justify-content: center;
+  z-index: 1;
+}
+.deck-files a {
+  position: absolute;
+  width: min(35%, 13rem);
+  aspect-ratio: 1.25;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  background: #ccc;
+  box-shadow: 0 5px 15px #0003;
+  transform: translateX(calc(var(--fan) * 65%)) rotate(calc(var(--fan) * 6deg));
+}
+.deck-files img {
+  object-fit: cover;
+  filter: grayscale(1);
+}
+.deck-pocket {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--edge);
+  border-radius: 1.45rem;
+  background: var(--surface-folder);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  box-shadow: 0 -12px 32px #00000014;
+}
+.deck-pocket h3 {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+}
+.deck-pocket p {
+  max-width: 55ch;
+  margin: 0.75rem 0 1rem;
+}
+.deck-pocket ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+.deck-pocket li {
+  border-radius: 99px;
+  padding: 0.3rem 0.75rem;
+  background: var(--pill);
+  font-size: 0.8rem;
+}
+.deck-open {
+  display: inline-grid;
+  overflow: clip;
+  height: 1.5em;
+  line-height: 1.5;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+.deck-open span {
+  grid-area: 1/1;
+}
+.deck-open span + span {
+  translate: 0 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .deck-open span,
+  .deck-files a {
+    transition: transform 0.5s ease-out;
+  }
+  .deck-open:is(:hover, :focus-visible) span {
+    transform: translateY(-100%);
+  }
+  .deck-folder:is(:hover, :focus-within) .deck-files a {
+    transform: translate(calc(var(--fan) * 72%), -1.8rem)
+      rotate(calc(var(--fan) * 7deg)) scale(1.03);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 720px) {
+  .folder-deck > li {
+    position: sticky;
+    top: calc(6rem + var(--i) * 18px);
+  }
+  .folder-deck > li:has(:focus-visible) {
+    z-index: 49;
+  }
+  .deck-folder {
+    will-change: transform, opacity;
+  }
+}
+@media (max-width: 639px) {
+  .folder-deck > li {
+    --tab: calc(1rem + var(--i) * 2rem) !important;
+  }
+}

@@ -1,67 +1,45 @@
-import { ContentPlaceholder } from "@/components/placeholder";
-import { profile } from "@/content/profile";
+import Image from "next/image";
+import { MotionLink as Link } from "@/components/route-curtain";
 import { pageMetadata } from "@/lib/metadata";
-
 export const metadata = pageMetadata("About", "/about");
+
 export default function AboutPage() {
   return (
-    <div className="page-container">
-      <header className="page-intro">
-        <p className="eyebrow">About / dimeees</p>
+    <article className="shell personal-page">
+      <div className="personal-copy">
+        <p className="section-label">About me</p>
         <h1>
           Dimas Satria
           <br />
-          Widjatmiko.
+          <em>Widjatmiko.</em>
         </h1>
-        <p className="lead">
-          Multimedia, visual work, and software engineering.
+        <p className="personal-lead">
+          I’m a software engineering student at Universitas Gadjah Mada in
+          Yogyakarta.
         </p>
-      </header>
-      <div className="split-section pb-20">
-        <div>
-          <p className="copy">
-            The personal and professional context behind the work.
-          </p>
-          <div className="mt-6">
-            {profile.resume ? (
-              <a className="button-link" href={profile.resume}>
-                View resume (PDF)
-              </a>
-            ) : (
-              <p className="draft-note">Resume / CV — pending</p>
-            )}
-          </div>
-        </div>
-        <div className="about-rows">
-          <section>
-            <h2>Personal narrative</h2>
-            <ContentPlaceholder>
-              Add the owner-approved introduction and creative × engineering
-              story.
-            </ContentPlaceholder>
-          </section>
-          <section>
-            <h2>Education</h2>
-            <ContentPlaceholder>
-              Add verified education details and dates.
-            </ContentPlaceholder>
-          </section>
-          <section>
-            <h2>Selected experience</h2>
-            <ContentPlaceholder>
-              Add verified positions, organizations, dates, and individual
-              contributions.
-            </ContentPlaceholder>
-          </section>
-          <section>
-            <h2>Tools & capabilities</h2>
-            <ContentPlaceholder>
-              Add selected tools supported by actual work. No inferred
-              technology list.
-            </ContentPlaceholder>
-          </section>
-        </div>
+        <p>
+          I like working where code and visuals meet. I’ve programmed for the
+          ORCA underwater robot and explored frontend development and AI
+          integration through a retrieval-based chatbot.
+        </p>
+        <p>
+          Outside software, I design interfaces in Figma and work on event
+          media. For PIONIR PERMADANI, I helped coordinate the editing team and
+          worked on motion graphics, VFX, and video.
+        </p>
+        <Link href="/work" className="ink-button">
+          Explore my work
+        </Link>
       </div>
-    </div>
+      <div className="portrait-tile">
+        <Image
+          src="/brand/hero/dimeees-hero-head-flat.png"
+          width={460}
+          height={460}
+          alt="Illustrated dimeees mascot"
+          priority
+        />
+      </div>
+    </article>
   );
 }

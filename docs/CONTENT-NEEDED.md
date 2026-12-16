@@ -5,7 +5,7 @@
 - ORCA: scope, contribution boundaries, dates, engineering details, media, and approved results.
 - RAG chatbot: scope/maturity, actual architecture/stack, frontend/AI responsibilities, dates, screenshots, verified results, and links.
 - Photography, design, motion, or other creative covers and gallery assets; video posters and captions where needed.
-- Dedicated hero artwork after composition review. Existing small mascot sources are not sufficient for large hero use.
+- Hero: supplied flat head from brand pack v0.2 is integrated. A higher-resolution final master is optional if future art direction exceeds the current 460px display cap; the pack still labels this source a candidate.
 - About narrative, education, selected experience, and dates.
 - Resume PDF.
 - Final copy approval and language confirmation.

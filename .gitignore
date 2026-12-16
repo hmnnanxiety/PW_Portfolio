@@ -6,3 +6,4 @@ coverage/
 !.env.example
 *.tsbuildinfo
 artifacts/
+.portfolio-data/

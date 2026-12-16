@@ -16,11 +16,18 @@ export function ContactLinks({ copyEmail = false }: { copyEmail?: boolean }) {
   return (
     <ul className="contact-list">
       {destinations.map(([label, url, note]) => (
-        <li key={label}>
+        <li key={label} data-motion-item>
           {url ? (
             <a
               href={url}
               className="contact-action"
+              data-comment={
+                label === "GitHub"
+                  ? "the other side of my creative brain"
+                  : label === "Instagram"
+                    ? "a few things outside the portfolio"
+                    : "ideas welcome, typos forgiven"
+              }
               {...(url.startsWith("https:")
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}

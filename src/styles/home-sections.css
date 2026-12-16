@@ -1,0 +1,125 @@
+/* Homepage sections share the catalog's type, rules and spacing. */
+.section-title {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(2.1rem, 4vw, 3.7rem);
+  line-height: 1.1;
+  letter-spacing: -0.07em;
+}
+.section-title > span {
+  color: #808080;
+}
+.home-text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.home-about,
+.motion-feature {
+  display: grid;
+  border-top: 1px solid var(--line);
+  padding-block: clamp(40px, 5.4vw, 78px);
+  gap: clamp(24px, 5vw, 76px);
+}
+.home-about-copy > p {
+  color: var(--muted);
+  max-width: 54ch;
+}
+.motion-feature {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr);
+  align-items: center;
+}
+.motion-feature-copy h3 {
+  margin: 28px 0 4px;
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.motion-feature-copy p {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.motion-feature-copy .home-text-link {
+  margin-top: 12px;
+}
+.motion-screen video {
+  display: block;
+  width: 100%;
+  border-radius: 1rem;
+  aspect-ratio: 16/9;
+  background: var(--foreground);
+}
+.home-about {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr);
+  align-items: center;
+}
+.about-print {
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: min(240px, 100%);
+  aspect-ratio: 1;
+  background: #eaeaea;
+  border-radius: 43% 54% 48% 41%;
+}
+.about-print img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+}
+.home-about-copy p {
+  font-size: clamp(1rem, 1.45vw, 1.2rem);
+  margin: 20px 0 10px;
+  line-height: 1.65;
+}
+.home-email {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  margin-top: 18px;
+}
+.home-email > a {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 650px) {
+  .motion-feature,
+  .home-about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .motion-feature-copy h3 {
+    margin-top: 16px;
+  }
+  .home-about {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+  }
+  .home-about-copy {
+    grid-column: 1/-1;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: 1fr min(26vw, 120px);
+    column-gap: 12px;
+    align-items: center;
+  }
+  .about-print {
+    width: min(26vw, 120px);
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+  }
+  .home-about-copy h2 {
+    min-height: min(26vw, 120px);
+    display: flex;
+    align-items: center;
+  }
+  .home-about-copy p,
+  .home-about-copy a {
+    grid-column: 1/-1;
+  }
+  .home-about-copy p {
+    margin: 12px 0 4px;
+  }
+}

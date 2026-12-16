@@ -1,0 +1,41 @@
+:root {
+  --what-card-4: #ECC685;
+  --what-card-4-ink: var(--ink-primary);
+  --what-card-4-border: var(--what-card-1-border);
+  --what-card-3: #F3D8A8;
+  --what-card-3-ink: var(--ink-primary);
+  --what-card-3-border: var(--what-card-1-border);
+  --what-card-2: #F9E8C9;
+  --what-card-2-ink: var(--ink-primary);
+  --what-card-2-border: var(--what-card-1-border);
+  --what-card-1: var(--infrared-stop-5);
+  --what-card-1-ink: var(--ink-primary);
+  --what-card-1-border: rgb(23 23 23 / 12%);
+  --bg-base: #FAF9F6;
+  --bg-surface: #fff;
+  --ink-primary: #141413;
+  --ink-muted: #616161;
+  --edge-feather: var(--bg-surface);
+  --section-space: 5rem;
+  --plane-base: var(--infrared-obsidian);
+  --plane-mid: var(--infrared-stop-1);
+  --plane-sheet: var(--infrared-stop-5);
+  --plane-curtain: var(--infrared-stop-4);
+  --mid-shadow: 0 -20px 50px rgb(11 11 15 / .55);
+  --sheet-shadow: 0 -24px 60px rgb(11 11 15 / .45), 0 28px 70px rgb(11 11 15 / .35);
+  /* Colorama spectral ramp: tune here; consumed by src/lib/colorama-ramp.ts */
+  --infrared-obsidian: #0B0B0F;
+  --infrared-stop-1: #4A1424;
+  --infrared-stop-2: #B3302C;
+  --infrared-stop-3: #EF7A35;
+  --infrared-stop-4: #FFCF75;
+  --infrared-stop-5: #FFF4DC;
+  --colorama-stop-1: var(--infrared-stop-1);
+  --colorama-stop-2: var(--infrared-stop-2);
+  --colorama-stop-3: var(--infrared-stop-3);
+  --colorama-stop-4: var(--infrared-stop-4);
+  --colorama-stop-5: var(--infrared-stop-5);
+}
+@media (min-width: 640px) {
+  :root { --section-space: 6rem; }
+}

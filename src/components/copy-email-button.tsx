@@ -1,26 +1,21 @@
 "use client";
-
 import { useState } from "react";
 export function CopyEmailButton({ email }: { email: string }) {
   const [message, setMessage] = useState("");
   async function copy() {
     try {
       await navigator.clipboard.writeText(email);
-      setMessage("Email copied.");
+      setMessage("Email copied");
     } catch {
-      setMessage(
-        "Copy unavailable. Select the email address or use its email link.",
-      );
+      setMessage("Select the address to copy it.");
     }
   }
   return (
-    <>
-      <button type="button" className="copy-button" onClick={copy}>
+    <span className="copy-wrap">
+      <button type="button" className="quiet-button" onClick={copy}>
         Copy email
       </button>
-      <span role="status" className="pending">
-        {message}
-      </span>
-    </>
+      <span role="status">{message}</span>
+    </span>
   );
 }

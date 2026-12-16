@@ -1,0 +1,33 @@
+.props-hero .edition-intro h1.morph-title {
+  display: grid;
+  justify-items: center;
+  font-family: var(--font-sans);
+  font-size: clamp(4.125rem, 11vw, 9.5rem);
+  letter-spacing: -0.05em;
+  line-height: 0.88;
+  color: var(--infrared-stop-5);
+  font-weight: 700;
+  pointer-events: none;
+}
+.edition-intro h1.morph-title .morph-line {
+  display: flex;
+  justify-content: center;
+  animation: none;
+}
+.morph-title .morph-slot {
+  position: relative;
+  flex: none;
+}
+.morph-metric {
+  visibility: hidden;
+}
+.morph-slot > span:last-child {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  transform-origin: center 75%;
+  font-family: inherit;
+}
+
+
