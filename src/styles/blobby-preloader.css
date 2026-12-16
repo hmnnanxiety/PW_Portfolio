@@ -1,0 +1,139 @@
+.blobby-loader {
+  --loader-blob-primary: #c7c7cc;
+  --loader-blob-secondary: #dededf;
+  --loader-blob-accent: #afafb4;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: var(--infrared-obsidian);
+  color: white;
+  overflow: clip;
+  pointer-events: auto;
+  font-family: var(--font-sans);
+}
+.blobby-loader::backdrop {
+  background: transparent;
+}
+.blobby-loader[open] {
+  display: grid;
+  place-items: center;
+}
+.blobby-loader canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  visibility: hidden;
+  filter: none !important; /* keep the Colorama rim in colour under any greyscale rule */
+}
+.blobby-loader[data-wiping] canvas {
+  visibility: visible;
+}
+.loader-cast,
+.loader-count {
+  position: relative;
+  z-index: 2;
+  transition:
+    opacity 140ms ease-out,
+    scale 140ms ease-out;
+}
+.loader-cast {
+  width: clamp(220px, 32vw, 260px);
+  height: auto;
+}
+.loader-count {
+  position: absolute;
+  bottom: max(env(safe-area-inset-bottom), clamp(24px, 4vw, 40px));
+  left: clamp(24px, 4vw, 40px);
+  display: grid;
+  gap: 6px;
+  transform-origin: bottom left;
+}
+.loader-count output {
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.loader-count span {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #aaa;
+}
+.blobby-loader[data-wiping] :is(.loader-cast, .loader-count) {
+  opacity: 0;
+  scale: 0.94;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .loader-cast :is(.flower, .pillow, .spark) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: loader-float 1.7s ease-in-out infinite alternate;
+  }
+  .loader-cast .pillow {
+    animation-direction: alternate-reverse;
+    animation-delay: -0.35s;
+  }
+  .loader-cast .spark {
+    animation-name: loader-glint;
+    animation-duration: 1.2s;
+  }
+  .loader-cast .spark-1 {
+    animation-delay: -0.75s;
+  }
+  @keyframes loader-float {
+    from {
+      transform: translateY(3px) rotate(-6deg) scale(0.98);
+    }
+    to {
+      transform: translateY(-4px) rotate(6deg) scale(1.035);
+    }
+  }
+  @keyframes loader-glint {
+    from {
+      transform: rotate(-18deg) scale(0.8);
+    }
+    to {
+      transform: rotate(18deg) scale(1.08);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blobby-loader canvas {
+    display: none;
+  }
+  .blobby-loader[data-wiping] :is(.loader-cast, .loader-count) {
+    opacity: 1;
+    scale: 1;
+    transition: none;
+  }
+}
+@media (scripting: enabled) {
+  html:not([data-home-introduced]) .blobby-loader:not([open]) {
+    display: grid;
+    place-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blobby-loader[data-wiping] { background: transparent; }
+  html[data-loader-active]:not([data-hero-enter-at]) :is(.masthead, .props-hero .edition-intro, .props-hero .logo-strip) {
+    opacity: 0;
+    translate: 0 28px;
+    scale: .965;
+  }
+  html[data-hero-enter-at] :is(.masthead, .props-hero .edition-intro, .props-hero .logo-strip) {
+    transition: opacity 1150ms cubic-bezier(.16,1,.3,1), translate 1150ms cubic-bezier(.16,1,.3,1), scale 1150ms cubic-bezier(.16,1,.3,1);
+  }
+  html[data-hero-enter-at] :is(.masthead, .props-hero .logo-strip) { transition-delay: 80ms; }
+}

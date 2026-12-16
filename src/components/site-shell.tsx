@@ -1,6 +1,5 @@
 import { MotionLink as Link } from "@/components/route-curtain";
 import { SiteNav } from "@/components/site-nav";
-import { profile } from "@/content/profile";
 
 export function Brand({ footer = false }: { footer?: boolean }) {
   return (
@@ -19,19 +18,4 @@ export function Brand({ footer = false }: { footer?: boolean }) {
 
 export function SiteHeader() {
   return <SiteNav brand={<Brand />} />;
-}
-
-export function SiteFooter() {
-  return (
-    <footer className="endnote">
-      <div className="shell footer-inner">
-        <Brand footer />
-        <span>© {new Date().getFullYear()} Dimas Satria Widjatmiko</span>
-        <nav aria-label="Social links">
-          {profile.github && <a href={profile.github}>GitHub</a>}
-          {profile.linkedin && <a href={profile.linkedin}>LinkedIn</a>}
-        </nav>
-      </div>
-    </footer>
-  );
 }

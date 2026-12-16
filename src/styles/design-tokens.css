@@ -32,7 +32,7 @@
 
   /* Local Eudoxus is bound once by the root layout. */
   --font-body:
-    var(--font-eudoxus, Arial), Helvetica, ui-sans-serif, system-ui, sans-serif;
+    var(--font-eudoxus), "Eudoxus Sans", sans-serif;
   --background: var(--canvas);
   --foreground: var(--ink);
   --surface: var(--paper);

@@ -1,5 +1,7 @@
 "use client";
 
+import { Magnet } from "./reactbits/Magnet";
+import { documentTop } from "./observe-layout";
 import { MotionLink as Link } from "@/components/route-curtain";
 import { usePathname } from "next/navigation";
 import {
@@ -12,8 +14,8 @@ import {
 import "@/styles/site-nav.css";
 
 const sections = [
-  ["selected-work", "Work"],
   ["services", "Services"],
+  ["selected-work", "Work"],
   ["catalog", "Catalog"],
 ] as const;
 const destinations = [...sections, ["contact", "Contact"]] as const;
@@ -23,17 +25,18 @@ export function SiteNav({ brand }: { brand: ReactNode }) {
   const path = usePathname();
   const Anchor = path === "/" ? "a" : Link;
   const home = path === "/" ? "" : "/";
-  const [active, setActive] = useState("");
+  const currentLabel = useRef<HTMLSpanElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const masthead = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
 
   useLayoutEffect(() => {
     const header = masthead.current;
+    const label = currentLabel.current;
     if (!header || path !== "/") return;
 
     const root = document.documentElement;
-    const hero = document.querySelector(".portfolio-hero");
+    const hero = document.querySelector<HTMLElement>(".portfolio-hero");
     const targets = destinations.flatMap(([id]) => {
       const section = document.getElementById(id);
       return section ? [section] : [];
@@ -47,10 +50,23 @@ export function SiteNav({ brand }: { brand: ReactNode }) {
     let compact: boolean | undefined;
     let frame = 0;
 
+    let threshold = 0,
+      heroEnd = Infinity,
+      marker = 0,
+      pageHeight = 0;
+    const positions = new Map<HTMLElement, number>();
+    let lastActive: string | undefined;
+    function measure() {
+      threshold = header!.offsetHeight;
+      heroEnd = hero ? documentTop(hero) + hero.offsetHeight : Infinity;
+      marker = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + 2;
+      pageHeight = root.scrollHeight;
+      targets.forEach((t) => positions.set(t, documentTop(t)));
+    }
+    measure();
     function update() {
       frame = 0;
-      const threshold = header!.offsetHeight;
-      const heroBottom = hero?.getBoundingClientRect().bottom ?? Infinity;
+      const heroBottom = heroEnd - window.scrollY;
 
       // The return threshold sits above the fold threshold in the document.
       const next = heroBottom <= threshold + (compact ? foldBuffer : 0);
@@ -59,28 +75,35 @@ export function SiteNav({ brand }: { brand: ReactNode }) {
         header!.dataset.compact = String(compact);
       }
 
-      const marker =
-        (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + 2;
       const current = targets.findLast(
-        (target) => target.getBoundingClientRect().top <= marker,
+        (target) => positions.get(target)! - scrollY <= marker,
       );
-      const bottom =
-        window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+      const bottom = window.scrollY + window.innerHeight >= pageHeight - 2;
       const destination = targets.find(
         (target) => "#" + target.id === window.location.hash,
       );
-      const destinationTop = destination?.getBoundingClientRect().top;
+      const destinationTop = destination
+        ? positions.get(destination)! - scrollY
+        : undefined;
       const destinationVisible =
         destinationTop !== undefined &&
         destinationTop >= marker - 5 &&
         destinationTop < window.innerHeight;
-      setActive(
-        bottom
-          ? destinationVisible
-            ? destination!.id
-            : "contact"
-          : (current?.id ?? ""),
-      );
+      const active = bottom
+        ? destinationVisible
+          ? destination!.id
+          : "contact"
+        : (current?.id ?? "");
+      if (active !== lastActive) {
+        lastActive = active;
+        if (label)
+          label.textContent =
+            destinations.find(([id]) => id === active)?.[1] ?? "";
+        const contact = header!.querySelector(".contact-pill");
+        if (active === "contact")
+          contact?.setAttribute("aria-current", "location");
+        else contact?.removeAttribute("aria-current");
+      }
     }
 
     function schedule() {
@@ -108,7 +131,10 @@ export function SiteNav({ brand }: { brand: ReactNode }) {
       landing = targetAtHash();
       schedule();
     }
-    const layout = new ResizeObserver(alignLanding);
+    const layout = new ResizeObserver(() => {
+      measure();
+      alignLanding();
+    });
     const stack = document.querySelector(".services-stack");
     if (stack) layout.observe(stack);
     function releaseLanding() {
@@ -138,6 +164,8 @@ export function SiteNav({ brand }: { brand: ReactNode }) {
       window.removeEventListener("hashchange", onHashChange);
       window.removeEventListener("scrollend", alignLanding);
       window.removeEventListener("pageshow", schedule);
+      if (label) label.textContent = "";
+      header.querySelector(".contact-pill")?.removeAttribute("aria-current");
       delete header.dataset.ready;
       delete header.dataset.compact;
     };
@@ -177,9 +205,6 @@ export function SiteNav({ brand }: { brand: ReactNode }) {
     }
   }
 
-  const activeLabel =
-    path === "/" ? destinations.find(([id]) => id === active)?.[1] : undefined;
-
   return (
     <header ref={masthead} className="masthead">
       <nav
@@ -188,11 +213,11 @@ export function SiteNav({ brand }: { brand: ReactNode }) {
         data-menu-open={menuOpen}
       >
         {brand}
-        {activeLabel && (
-          <span className="masthead-current" aria-hidden="true">
-            {activeLabel}
-          </span>
-        )}
+        <span
+          ref={currentLabel}
+          className="masthead-current"
+          aria-hidden="true"
+        />
         <button
           ref={trigger}
           className="masthead-menu"
@@ -214,31 +239,31 @@ export function SiteNav({ brand }: { brand: ReactNode }) {
               ["/work", "Work"],
               ["/about", "About"],
             ].map(([href, label]) => (
-              <Link
-                key={href}
-                href={href}
-                aria-current={
-                  path === href ||
-                  (href === "/work" && path.startsWith("/work/"))
-                    ? "page"
-                    : undefined
-                }
-                onClick={() => setMenuOpen(false)}
-              >
-                {label}
-              </Link>
+              <Magnet key={href} padding={24} magnetStrength={5}>
+                <Link
+                  href={href}
+                  aria-current={
+                    path === href ||
+                    (href === "/work" && path.startsWith("/work/"))
+                      ? "page"
+                      : undefined
+                  }
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {label}
+                </Link>
+              </Magnet>
             ))}
           </div>
-          <Anchor
-            href={`${home}#contact`}
-            className="contact-pill"
-            onClick={() => selectSection("contact")}
-            aria-current={
-              path === "/" && active === "contact" ? "location" : undefined
-            }
-          >
-            Get in touch
-          </Anchor>
+          <Magnet wrapperClassName="contact-magnet" padding={32} magnetStrength={5}>
+            <Anchor
+              href={`${home}#contact`}
+              className="contact-pill"
+              onClick={() => selectSection("contact")}
+            >
+              Get in touch
+            </Anchor>
+          </Magnet>
         </div>
       </nav>
     </header>

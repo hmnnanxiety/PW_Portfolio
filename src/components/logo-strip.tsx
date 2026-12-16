@@ -1,101 +1,71 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { LogoLoop } from "./reactbits/LogoLoop";
+import { useState } from "react";
 import { useReducedMotion } from "@/components/use-reduced-motion";
-import { collaborators, type Collaborator } from "@/content/collaborators";
+import { collaborators } from "@/content/collaborators";
 import "@/styles/logo-strip.css";
 
-function LogoTrack({
-  entries,
-  reverse = false,
-}: {
-  entries: Collaborator[];
-  reverse?: boolean;
-}) {
+const logos = collaborators.map(({ label, image }) => ({
+  src: image!,
+  alt: label,
+  title: label,
+}));
+export function LogoStrip() {
+  const [override, setOverride] = useState<boolean | null>(null);
+  const reduced = useReducedMotion();
+  const paused = reduced || override;
   return (
-    <div className="logo-row" data-reverse={reverse}>
-      <div className="logo-track">
-        {[false, true].map((copy) => (
-          <ul
-            className="logo-group"
-            role="list"
-            key={String(copy)}
-            data-copy={copy}
-            aria-hidden={copy || undefined}
+    <div
+      role="group"
+      className="shell logo-strip"
+      aria-labelledby="collaborator-title"
+      data-paused={paused ?? false}
+    >
+      <div className="logo-heading">
+        <h2 id="collaborator-title">Teams &amp; clients I&apos;ve work with</h2>
+        <button
+          type="button"
+          className="logo-pause"
+          aria-label={paused ? "Resume logo marquee" : "Pause logo marquee"}
+          onClick={() => setOverride(!paused)}
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 14 14"
+            fill="currentColor"
+            aria-hidden="true"
           >
-            {entries.map(({ label, image }) => (
-              <li className="logo-slot" key={label}>
-                {image ? (
-                  <span className="logo-image">
-                    <Image
-                      src={image}
-                      alt={copy ? "" : label}
-                      fill
-                      sizes="128px"
-                    />
-                  </span>
-                ) : (
-                  label
-                )}
-              </li>
-            ))}
-          </ul>
+            <path
+              d={
+                paused
+                  ? "M3 1.5 12 7 3 12.5Z"
+                  : "M3 2h2.5v10H3zm5.5 0H11v10H8.5z"
+              }
+            />
+          </svg>
+        </button>
+      </div>
+      <div className="client-loops" data-preset="spotlight">
+        {[0, 1].map((row) => (
+          <LogoLoop
+            key={row}
+            logos={logos.slice(row * 4, row * 4 + 4)}
+            direction={row ? "right" : "left"}
+            speed={paused ? 0 : 120}
+            logoHeight={44}
+            gap={96}
+            focus={0.7}
+            muted={0.4}
+            step
+            labels="hover"
+            fadeOut
+            scaleOnHover={false}
+            draggable={!paused}
+          />
         ))}
       </div>
     </div>
-  );
-}
-
-export function LogoStrip() {
-  const root = useRef<HTMLElement>(null);
-  const [paused, setPaused] = useState(false);
-  const reduced = useReducedMotion();
-  const middle = Math.ceil(collaborators.length / 2);
-
-  useEffect(() => {
-    const section = root.current;
-    if (!section || reduced) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          section.dataset.revealed = "";
-          section.dataset.visible = "";
-        } else {
-          delete section.dataset.visible;
-        }
-      },
-      { threshold: 0.12 },
-    );
-    observer.observe(section);
-    return () => {
-      observer.disconnect();
-      delete section.dataset.visible;
-      delete section.dataset.revealed;
-    };
-  }, [reduced]);
-
-  return (
-    <section
-      ref={root}
-      className="shell logo-strip"
-      aria-labelledby="collaborator-title"
-      data-paused={paused}
-    >
-      <header className="logo-heading">
-        <h2 id="collaborator-title">Teams &amp; collaborators</h2>
-        <button
-          type="button"
-          className="quiet-button logo-pause"
-          onClick={() => setPaused(!paused)}
-        >
-          {paused ? "Resume marquee" : "Pause marquee"}
-        </button>
-      </header>
-      <div className="logo-viewport">
-        <LogoTrack entries={collaborators.slice(0, middle)} />
-        <LogoTrack entries={collaborators.slice(middle)} reverse />
-      </div>
-    </section>
   );
 }

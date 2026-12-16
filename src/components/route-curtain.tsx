@@ -61,7 +61,7 @@ export function RouteCurtain({ children }: { children: ReactNode }) {
     if (!el) return router.push(href);
     const ticket = ++sequence.current;
     el.setAttribute("data-cover", "");
-    // Flush the CSS transition before waiting for the radial sweep to finish.
+    // Flush the CSS transition before waiting for the last strip to settle.
     el.getBoundingClientRect();
     await Promise.allSettled(
       el
@@ -73,8 +73,13 @@ export function RouteCurtain({ children }: { children: ReactNode }) {
   return (
     <Navigate.Provider value={navigate}>
       {children}
-      <div className="route-curtain" ref={curtain} aria-hidden="true" />
+      <div className="route-curtain" ref={curtain} aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <i />
+        <i />
+      </div>
     </Navigate.Provider>
   );
 }
-

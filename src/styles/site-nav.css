@@ -9,7 +9,7 @@ html {
 
 .masthead {
   position: sticky;
-  z-index: 20;
+  z-index: 51;
   top: 0;
   height: var(--masthead-height);
   pointer-events: none;
@@ -43,7 +43,7 @@ html {
   content: "";
   position: absolute;
   inset: auto max(var(--masthead-gutter), calc((100% - 1160px) / 2)) -1px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 0;
   pointer-events: none;
 }
 
@@ -257,3 +257,5 @@ html {
     justify-items: start;
   }
 }
+
+.masthead .masthead-current:empty { display:none; }

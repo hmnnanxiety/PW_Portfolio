@@ -1,0 +1,46 @@
+/* Import Tailwind utilities only. The portfolio owns the base typography and reset. */
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../components/reactbits";
+
+@theme inline {
+  --spacing: 0.25rem;
+}
+
+.contact-magnet {
+  justify-self: end;
+}
+@media (max-width: 700px) {
+  .masthead-links .contact-magnet {
+    width: 100%;
+    justify-self: stretch;
+  }
+}
+.cta-magnet {
+  pointer-events: auto;
+}
+.props-hero .edition-cta .hero-work-pill {
+  gap: 15px;
+  padding: 9px 12px 9px 20px;
+}
+.hero-work-pill a {
+  text-decoration: none;
+}
+.rb-glow {
+  height: 100%;
+  border: 1px solid;
+}
+.rb-glow .catalog-card {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  border-radius: inherit;
+}
+.rb-glow:focus-within {
+  outline: 2px solid var(--infrared-stop-2);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rb-glow:hover {
+    outline: 1px solid var(--infrared-stop-2);
+  }
+}

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { coverPreview } from "@/lib/cover-preview";
 import { MotionLink as Link } from "@/components/route-curtain";
 import { useSearchParams } from "next/navigation";
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { catalogFilters, catalogGroups, filters } from "@/content/taxonomy";
 import { filterProjects, parseWorkFilter } from "@/lib/project-repository";
@@ -18,13 +18,18 @@ export function CatalogCard({
   project,
   preview = false,
   heading = "h3",
+  marquee = false,
+  duplicate = false,
 }: {
   project: Project;
   preview?: boolean;
   heading?: "h2" | "h3";
+  marquee?: boolean;
+  duplicate?: boolean;
 }) {
   const Heading = heading;
   const [playing, setPlaying] = useState(false);
+  const hoverVideo = useRef<HTMLVideoElement>(null);
   const clip = project.gallery.find((item) => item.kind !== "image");
   const groups = catalogGroups.filter((group) =>
     project.categories.some((id) => group.categories.includes(id)),
@@ -37,17 +42,53 @@ export function CatalogCard({
     ]),
   ).slice(0, 3);
   const links = project.links;
-  const secondary = [
+  const actions = [
     { href: links?.live, label: "Open live project" },
     { href: links?.external, label: "Related project link" },
     { href: links?.github, label: "View code" },
-  ].find((link) => link.href);
+  ].filter((link) => link.href);
+  const secondary = marquee ? actions : actions.slice(0, 1);
   const clips = project.gallery.filter(
     (media) => media.kind !== "image",
   ).length;
-  const cover = project.cover;
+  const localClip = marquee
+    ? project.gallery.find((media) => media.kind === "video")
+    : undefined;
+  const cover = project.cover ?? localClip?.poster;
+
+  useEffect(() => {
+    if (!localClip) return;
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    const stop = () => hoverVideo.current?.pause();
+    preference.addEventListener("change", stop);
+    window.addEventListener("blur", stop);
+    return () => {
+      preference.removeEventListener("change", stop);
+      window.removeEventListener("blur", stop);
+    };
+  }, [localClip]);
+
   return (
-    <article className="catalog-card">
+    <article
+      className="catalog-card"
+      onPointerEnter={
+        localClip
+          ? (event) => {
+              const video = hoverVideo.current;
+              if (
+                !video ||
+                event.pointerType !== "mouse" ||
+                matchMedia("(prefers-reduced-motion: reduce)").matches
+              )
+                return;
+              if (!video.getAttribute("src")) video.src = localClip.src;
+              video.muted = true;
+              void video.play().catch(() => {});
+            }
+          : undefined
+      }
+      onPointerLeave={localClip ? () => hoverVideo.current?.pause() : undefined}
+    >
       <div className="catalog-cover" data-playing={playing}>
         {cover ? (
           <Image
@@ -63,6 +104,23 @@ export function CatalogCard({
             {project.title.slice(0, 1)}
           </span>
         )}
+        {localClip && (
+          <video
+            className="catalog-hover-video"
+            ref={hoverVideo}
+            aria-hidden="true"
+            muted
+            loop
+            playsInline
+            preload="none"
+            onPlaying={(event) => {
+              event.currentTarget.dataset.playing = "";
+            }}
+            onPause={(event) => {
+              delete event.currentTarget.dataset.playing;
+            }}
+          />
+        )}
         {tags.length > 0 && (
           <ul className="catalog-tags" aria-label="Project tags">
             {tags.map((tag) => (
@@ -70,7 +128,7 @@ export function CatalogCard({
             ))}
           </ul>
         )}
-        {clip && !preview ? (
+        {clip && !preview && !marquee ? (
           <>
             <button
               type="button"
@@ -129,24 +187,31 @@ export function CatalogCard({
           ) : (
             <Link
               className="ink-button catalog-project-link"
+              tabIndex={duplicate ? -1 : undefined}
+              prefetch={marquee ? false : undefined}
               href={`/work/${project.slug}`}
               aria-label={`View project: ${project.title}`}
             >
               View project
             </Link>
           )}
-          {secondary &&
-            (preview ? (
-              <span className="quiet-button">{secondary.label}</span>
+          {secondary.map((action) =>
+            preview ? (
+              <span className="quiet-button" key={action.label}>
+                {action.label}
+              </span>
             ) : (
               <a
                 className="quiet-button"
-                href={secondary.href}
-                aria-label={`${secondary.label}: ${project.title}`}
+                href={action.href}
+                key={action.label}
+                tabIndex={duplicate ? -1 : undefined}
+                aria-label={`${action.label}: ${project.title}`}
               >
-                {secondary.label} <span aria-hidden="true">↗</span>
+                {action.label} <span aria-hidden="true">↗</span>
               </a>
-            ))}
+            ),
+          )}
         </div>
       </div>
     </article>

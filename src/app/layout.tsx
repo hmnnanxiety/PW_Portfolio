@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
+import { EditorialAuraFooter } from "@/components/editorial-aura-footer";
 import localFont from "next/font/local";
-import { SiteFooter, SiteHeader } from "@/components/site-shell";
+import { SiteHeader } from "@/components/site-shell";
 import { canIndex, siteDescription, siteUrl } from "@/lib/site";
 import "@/styles/portfolio.css";
+import "@/styles/reactbits.css";
 import "@/styles/route-curtain.css";
+import { ProgressiveEdgeBlur } from "@/components/progressive-edge-blur";
+import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 import { RouteCurtain } from "@/components/route-curtain";
 
 const eudoxus = localFont({
   src: [
+    { path: "../fonts/EudoxusSans-ExtraBold-BF659b6cb1b96c9.ttf", weight: "800", style: "normal" },
     {
       path: "../fonts/EudoxusSans-Medium-BF659b6cb1c14cb.ttf",
       weight: "500",
@@ -46,8 +51,9 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={eudoxus.variable}>
+    <html lang="en" className={eudoxus.variable}>
       <body>
+        <SmoothScrollProvider />
         <RouteCurtain>
           <a className="skip-link" href="#main">
             Skip to content
@@ -56,7 +62,8 @@ export default function RootLayout({
           <main id="main" tabIndex={-1}>
             {children}
           </main>
-          <SiteFooter />
+          <EditorialAuraFooter />
+          <ProgressiveEdgeBlur />
         </RouteCurtain>
       </body>
     </html>
